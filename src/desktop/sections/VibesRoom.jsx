@@ -1,0 +1,155 @@
+// 4 · The Vibes Room
+// Same markup as your Hook House design. `v` holds the live values from DesktopPage.jsx.
+import { VIBE_BRANDS } from '../../data';
+
+// The client brand shown on each "What brands say" card (set in data.js).
+function VibeBrand({ i }) {
+  const b = VIBE_BRANDS[i];
+  if (!b) return null;
+  return (
+    <span className="vbrand">
+      {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span className="vbrand-name">{b.name}</span>}
+    </span>
+  );
+}
+
+export default function VibesRoom({ v }) {
+  return (
+    <section id="room-vibes" data-room="vibes">
+      <div className="bg collage" aria-hidden="true">
+        <span className="chip-c" style={{ left: "4%", top: "8%", background: "#ffd6cc", transform: "rotate(-8deg)" }}>
+          trend?
+        </span>
+        {' '}
+        <span className="chip-c" style={{ right: "6%", top: "14%", background: "#e6f5c2", transform: "rotate(6deg)" }}>
+          make it pop
+        </span>
+        {' '}
+        <span className="chip-c" style={{ left: "46%", top: "5%", background: "#dbe5ff", transform: "rotate(-3deg)" }}>
+          viral pls
+        </span>
+        {' '}
+        <span className="chip-c" style={{ left: "8%", bottom: "10%", background: "#fff1b0", transform: "rotate(5deg)" }}>
+          founder cameo
+        </span>
+        {' '}
+        <span className="chip-c" style={{ right: "10%", bottom: "8%", background: "#ffd6cc", transform: "rotate(-6deg)" }}>
+          2M followers!!
+        </span>
+      </div>
+      <div className="bg grid" aria-hidden="true" />
+      <div className="wrap" style={{ position: "relative" }}>
+        <div className="vtop">
+          <h2 className="h2 rv" style={{ maxWidth: "820px" }}>
+            {"Your content is being made on "}
+            <span className="marker">
+              vibes
+            </span>
+            . Respectfully.
+          </h2>
+          <button className={v.switchCls} onClick={v.toggleVibes} aria-pressed={v.vibesPressed} aria-label="Switch between vibes and data">
+            <span className={v.vibesLabCls}>
+              VIBES
+            </span>
+            <span className="knobt" aria-hidden="true" />
+            <span className={v.dataLabCls}>
+              DATA
+            </span>
+          </button>
+        </div>
+        <div className="cards4">
+          <div className={`${v.flipCls} rv`}>
+            <div className="inner">
+              <div className="f">
+                <span className="tag">
+                  What brands say
+                </span>
+                <VibeBrand i={0} />
+                <p className="q">
+                  "Let's jump on the trend."
+                </p>
+              </div>
+              <div className="b">
+                <span className="tag">
+                  What the data says
+                </span>
+                <p>
+                  The trend died on Tuesday. We have the data on exactly when.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className={`${v.flipCls} rv d1`}>
+            <div className="inner">
+              <div className="f">
+                <span className="tag">
+                  What brands say
+                </span>
+                <VibeBrand i={1} />
+                <p className="q">
+                  "Our founder should be in the ad."
+                </p>
+              </div>
+              <div className="b">
+                <span className="tag">
+                  What the data says
+                </span>
+                <p>
+                  We've tested that across 8 brands. We'll show you the numbers, gently.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className={`${v.flipCls} rv d2`}>
+            <div className="inner">
+              <div className="f">
+                <span className="tag">
+                  What brands say
+                </span>
+                <VibeBrand i={2} />
+                <p className="q">
+                  An influencer with 2M followers.
+                </p>
+              </div>
+              <div className="b">
+                <span className="tag">
+                  What the data says
+                </span>
+                <p>
+                  11 sales. We could've told you before you paid. We have a spreadsheet for this.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className={`${v.flipCls} rv d3`}>
+            <div className="inner">
+              <div className="f">
+                <span className="tag">
+                  What brands say
+                </span>
+                <VibeBrand i={3} />
+                <p className="q">
+                  "Just make it go viral."
+                </p>
+              </div>
+              <div className="b">
+                <span className="tag">
+                  What the data says
+                </span>
+                <p>
+                  Viral is a vibe. ROAS is a number. We do numbers, and the vibe comes free.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p className="bridge rv">
+          {"Most content studios make what looks good. We make what ₹45 Cr+ of ad data says sells, and then we make it look good. The order matters. "}
+          <span className="note">
+            (We've been told it's annoying how often we're right.)
+          </span>
+        </p>
+      </div>
+    </section>
+  );
+}
