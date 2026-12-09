@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Client Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: Apex's own: confident, dry, a little smug, humble on the surface. Founder to founder.
+IDEA: the onboarding is a companion to the Annual Report, Vol. 07: the client fills in their brand's own chapter-by-chapter brief.
+PICTURE: a printed "Contents" page on the cover; then a letterhead brand file that fills and gets stamped as they answer.
+COLOUR and TYPE: Apex blue #255DC8 on ink, mist and white; lime only as a highlighter. Inter Tight, Instrument Serif italic for the point, JetBrains Mono for numbers, Caveat for handwritten asides.
+LAYOUT: ink cover band with grid texture; then contents rail left, one question centre, letterhead brand file right.
+*/
+:root{color-scheme:light;--blue:#255DC8;--blue2:#1B4AA6;--sky:#8FB0FF;--ink:#0B0D12;--ink2:#131824;--mist:#F8F9FF;--white:#fff;--line:#E2E6F2;--line2:rgba(255,255,255,.1);--slate:#5B6275;--slate2:#98A1B8;--lime:#C6FF3D;--red:#E5484D;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--hand:"Caveat",cursive}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--mist);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.032em;text-wrap:balance}
+p{margin:0}
+.k{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--blue);font-size:1.08em}
+.m{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 88%/100% .42em;font-weight:600;padding:0 .08em}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:-.02em}
+.c{font-family:var(--hand);font-weight:600;font-size:1.35em;line-height:1.15;color:var(--blue);display:flex;align-items:flex-start;gap:6px;transform:rotate(-1.2deg);transform-origin:left center}
+.c::before{content:"";flex:none;width:24px;height:17px;margin-top:.12em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 18'%3E%3Cpath d='M2 2.5c.6 7.2 6 11.2 18.5 10.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16.2 8.6l4.6 4.5-5.4 3.2' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 18'%3E%3Cpath d='M2 2.5c.6 7.2 6 11.2 18.5 10.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M16.2 8.6l4.6 4.5-5.4 3.2' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:16px 28px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 14px 34px -12px rgba(37,93,200,.75);transition:transform .25s,box-shadow .25s,background .25s;min-height:54px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(37,93,200,.9);background:#2A68DC}
+.btn .ar{display:inline-block;transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+.btn.big{font-size:19px;padding:20px 36px;min-height:62px}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none}
+.btn[disabled]{opacity:.4;pointer-events:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.xmk{width:16px;height:19px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="intro">
+<!-- Netlify Forms: this hidden form only tells Netlify which fields to expect. Do not delete. -->
+<form name="apex-onboarding" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="subject"><input name="brand_name"><input name="contact_email"><input name="brand"><input name="site"><input name="name"><input name="role"><input name="email"><input name="phone"><input name="gst"><input name="dm"><input name="where"><input name="cat"><input name="prod"><input name="sku"><input name="aov"><input name="margin"><input name="rev"><input name="usp"><input name="offers"><input name="ops"><input name="icp"><input name="pain"><input name="why"><input name="comp"><input name="obj"><input name="assets"><input name="goals"><input name="prio"><input name="target"><input name="budget"><input name="bench"><input name="win"><input name="chan"><input name="worked"><input name="flop"><input name="reports"><input name="tools"><input name="track"><input name="issues"><input name="links"><input name="formats"><input name="lib"><input name="avoid"><input name="crmuse"><input name="crm"><input name="flows"><input name="ret"><input name="support"><input name="plat"><input name="granter"><input name="drive"><input name="access"><input name="approver"><input name="dates"><input name="else"><textarea name="full_brief"></textarea></form>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="apex" viewBox="0 0 168 70"><path d="M14.3886 52.0988H0.000976562V20.83H31.7791L43.0614 52.0988H28.695L26.8205 46.8113H16.2631L14.3886 52.0988ZM10.477 39.4371H24.2032L21.5436 31.6703L10.4805 39.4371H10.477Z" style="fill:var(--ape,currentColor)"/><path d="M35.0674 20.83H66.0886C70.2443 20.83 73.438 21.8451 75.6662 23.8716C77.8944 25.9018 79.0085 28.4093 79.0085 31.4015C79.0085 34.3936 77.951 36.8092 75.836 38.8606C73.721 40.9084 71.1745 41.934 68.1965 41.934C65.7137 41.934 63.2379 41.0251 60.7693 39.2072L71.4291 52.0952H46.4028L35.0674 20.83ZM50.7071 27.5923L57.0379 34.5598C57.4624 34.6695 61.5898 34.5598 61.9612 34.5598C63.0399 34.5598 63.9135 34.2309 64.5784 33.5766C65.2433 32.9223 65.5793 32.0593 65.5793 30.9947C65.5793 29.9302 65.2963 29.1132 64.7269 28.5048C64.1575 27.8965 63.3511 27.5923 62.3007 27.5923H50.7071Z" style="fill:var(--ape,currentColor)"/><path d="M121.435 37.1415L109.597 52.1022L74.9189 51.9925L82.6291 20.7485L109.597 20.8334L121.435 35.4333L96.9956 28.6815V32.5543H105.763V40.4024H96.9956V44.254L121.435 37.1415Z" style="fill:var(--ape,currentColor)"/><path d="M123.856 36.2822L111.17 20.8335H126.877L131.666 26.5914L136.242 20.8335L167.939 0.691507L139.563 36.1974L166.581 69.0683L136.904 52.0988L131.754 45.8917L126.795 52.0988H111.173L123.86 36.2787L123.856 36.2822Z" style="fill:var(--xm,currentColor)"/></symbol><symbol id="xmk" viewBox="110 0 59 70"><path d="M123.856 36.2822L111.17 20.8335H126.877L131.666 26.5914L136.242 20.8335L167.939 0.691507L139.563 36.1974L166.581 69.0683L136.904 52.0988L131.754 45.8917L126.795 52.0988H111.173L123.86 36.2787L123.856 36.2822Z" fill="currentColor"/></symbol></defs></svg>
+
+<style>
+/* ---------- COVER (intro) ---------- */
+.cover{display:none;position:relative;background:radial-gradient(900px 520px at 50% -8%,rgba(37,93,200,.55),transparent 70%),radial-gradient(700px 400px at 100% 70%,rgba(37,93,200,.18),transparent 70%),var(--ink);color:#fff;overflow:hidden;padding:0 max(5vw,18px) 90px;min-height:100vh}
+[data-view=intro] .cover{display:block}
+.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 20%,transparent 75%);pointer-events:none}
+.hnav{position:relative;z-index:2;max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:22px 0 0;margin-bottom:64px}
+.apx{display:block;width:92px;height:38px;color:#fff;overflow:visible}
+.vol{font-size:13px;color:var(--slate2);padding-left:16px;border-left:1px solid var(--line2)}
+.hlogo path{fill:#fff;transform-box:fill-box;transform-origin:50% 50%;opacity:0}
+.hlogo .l1{animation:lgin .6s cubic-bezier(.2,.8,.2,1) .15s forwards}.hlogo .l2{animation:lgin .6s cubic-bezier(.2,.8,.2,1) .25s forwards}.hlogo .l3{animation:lgin .6s cubic-bezier(.2,.8,.2,1) .35s forwards}
+.hlogo .lx{transform-origin:0% 100%;animation:xshoot .9s cubic-bezier(.3,1.4,.4,1) .55s forwards,xcol 1.6s ease .55s forwards}
+@keyframes lgin{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+@keyframes xshoot{0%{opacity:0;transform:translate(-60%,60%) scale(.4)}55%{opacity:1;transform:translate(6%,-6%) scale(1.12)}100%{opacity:1;transform:none}}
+@keyframes xcol{0%,45%{fill:var(--lime)}100%{fill:#fff}}
+@media(prefers-reduced-motion:reduce){.hlogo path{opacity:1}}
+.cw{position:relative;z-index:2;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.prep{font-size:14px;color:var(--slate2);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.prep i{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.prep b{color:#fff;font-weight:600}
+.cover h1{font-size:clamp(42px,5.6vw,80px);line-height:1}
+.punch{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.4vw,46px);line-height:1.12;margin-top:14px;letter-spacing:-.015em}
+.pm{background:linear-gradient(var(--lime),var(--lime)) no-repeat 0 0/0% 100%;padding:0 .14em;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#fff;animation:pm 1s cubic-bezier(.2,.7,.2,1) 1.2s forwards}
+@keyframes pm{to{background-size:100% 100%;color:var(--ink)}}
+.cover .lede{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#C9D1E4;max-width:56ch;margin-top:24px}
+.cover .c{color:var(--lime);margin-top:14px}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.cta small{font-size:15px;color:#C9D1E4}
+.link{background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;min-height:44px;padding:0 4px}
+.link:hover{opacity:1}
+/* contents page */
+.toc{background:#fff;color:var(--ink);border-radius:22px;border-top:6px solid var(--lime);padding:28px 28px 22px;box-shadow:0 50px 100px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);transform:rotate(1.6deg);position:relative}
+.toc .lh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.toc .lh .apx{width:80px;height:33px}
+.toc .lh span{font-size:12px;color:var(--slate);text-align:right;line-height:1.4}
+.toc h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;letter-spacing:-.01em;margin:16px 0 6px;color:var(--blue)}
+.tr{display:grid;grid-template-columns:30px auto minmax(12px,1fr) auto;gap:10px;align-items:baseline;padding:7px 0;font-size:15.5px}
+.tr .n{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.tr .d{border-bottom:1.5px dotted #C9CFDF;transform:translateY(-4px)}
+.tr .p{font-family:var(--mono);font-size:12px;color:var(--slate)}
+.toc .c{margin-top:12px;font-size:1.3em;color:var(--blue)}
+.stamp{position:absolute;width:108px;height:108px;color:var(--blue);transform:rotate(-14deg)}
+.toc .stamp{right:-34px;bottom:-56px;background:#fff;border-radius:50%;animation:stampin .55s cubic-bezier(.3,1.6,.5,1) 1.6s both}
+@keyframes stampin{from{opacity:0;transform:rotate(-14deg) scale(1.8)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+@media(max-width:980px){.cw{grid-template-columns:minmax(0,1fr);gap:48px}.toc{transform:none;max-width:560px}}
+@media(max-width:600px){.hnav{margin-bottom:40px}.vol{display:none}.cover h1{font-size:clamp(36px,10.4vw,44px)}.toc{padding:22px 18px}.toc .stamp{width:80px;height:80px;right:-8px;bottom:-26px}.cta .btn{width:100%}}
+</style>
+<section class="cover" id="cover"></section>
+
+<style>
+/* ---------- WORKSPACE ---------- */
+.ws{display:none}
+[data-view=chapter] .ws,[data-view=q] .ws,[data-view=review] .ws,[data-view=done] .ws{display:block}
+.bar{position:sticky;top:0;z-index:40;background:rgba(11,13,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid var(--line2)}
+.bar .in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 max(3vw,16px);height:64px}
+.bar .apx{width:74px;height:31px}
+.bar .sp{flex:1}
+.saved{font-size:12.5px;color:var(--slate2);font-family:var(--mono);display:flex;align-items:center;gap:8px}
+.saved i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.fbtn{display:none;align-items:center;gap:8px;border:1px solid var(--line2);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px;white-space:nowrap}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--blue),var(--sky));width:0;transition:width .5s}
+.grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr) 340px;gap:32px;padding:32px max(3vw,16px) 80px;min-height:calc(100vh - 64px)}
+.strip{display:none;position:sticky;top:64px;z-index:35;background:rgba(248,249,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(3vw,16px) 11px}
+.strip .sl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--slate)}
+.strip .sl b{font-weight:600;color:var(--ink)}.strip .sl .num{color:var(--blue);font-size:12px}
+.segs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin-top:7px}
+.segs i{height:4px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.segs i b{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:4px}
+.segs i.on{outline:2px solid rgba(37,93,200,.25);outline-offset:1px}
+/* contents rail */
+.rail{position:sticky;top:96px;align-self:start}
+.rail h4{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;color:var(--blue);letter-spacing:-.01em}
+.ch{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 6px;cursor:pointer;min-height:46px;border-radius:0;transition:background .2s}
+.ch:hover{background:#fff}
+.ch .n{font-family:var(--mono);font-size:12px;color:var(--slate2);display:flex;align-items:center}
+.ch .t{font-size:15px;font-weight:500;color:var(--slate);line-height:1.25}
+.ch .p{font-family:var(--mono);font-size:11.5px;color:var(--slate2)}
+.ch.on{background:#fff;box-shadow:inset 3px 0 0 var(--blue)}
+.ch.on .t{color:var(--ink);font-weight:600}.ch.on .n{color:var(--blue)}
+.ch.done .p{color:var(--blue)}
+.ch.fin .t{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--blue)}
+.meter{margin-top:18px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);margin-top:8px}
+</style>
+<div class="ws">
+<header class="bar">
+<div class="in">
+<a href="#" id="home" aria-label="Apex Consulting, back to cover"><svg class="apx"><use href="#apex"/></svg></a>
+<span class="vol">Onboarding brief · Vol. 07</span>
+<span class="sp"></span>
+<span class="saved" id="saved"><i></i><span id="savedTxt">autosaves</span></span>
+<button class="fbtn" id="fbtn" type="button">Brand file <span class="num" id="fpct">0%</span></button>
+</div>
+<span class="prog" id="prog"></span>
+</header>
+<div class="strip" id="strip" aria-hidden="true"></div>
+
+<div class="grid">
+<nav class="rail" aria-label="Contents">
+<h4>Contents</h4>
+<div id="toc"></div>
+<div class="meter"><i id="meter"></i></div>
+<div class="mlab"><span>Brief complete</span><span class="num" id="mpct">0%</span></div>
+</nav>
+
+<style>
+/* ---------- STAGE ---------- */
+.stage{max-width:800px;width:100%;margin:0 auto;padding-top:8px}
+.enter{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.lab{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--slate);margin-bottom:20px;font-weight:500;flex-wrap:wrap}
+.lab b{font-family:var(--mono);font-weight:500;color:var(--blue);font-size:13px;display:inline-flex;align-items:center;gap:8px}
+.lab i{flex:0 0 40px;height:1px;background:currentColor;opacity:.4}
+.lab em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--slate2)}
+.back{background:none;border:0;color:var(--slate);cursor:pointer;font-size:14px;min-height:40px;padding:0;margin-bottom:10px;display:inline-flex;gap:6px;align-items:center}
+.back:hover{color:var(--blue)}
+.qh{font-size:clamp(30px,3.6vw,46px);line-height:1.06}
+.qh .rq{color:var(--blue);font-family:var(--serif);font-style:italic;font-weight:400}
+.help{margin-top:14px;color:var(--slate)}
+.help.c{color:var(--blue);font-size:1.4em}
+.field{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.inp{width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--ink);font:500 21px/1.35 var(--sans);padding:16px 18px;outline:none;box-shadow:0 14px 40px -28px rgba(11,13,18,.35);transition:border-color .2s,box-shadow .2s;min-height:60px}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,93,200,.12),0 14px 40px -28px rgba(11,13,18,.35)}
+.inp::placeholder{color:#A9B0C2}
+.ta{font-size:18px;line-height:1.55;resize:vertical;min-height:150px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer;min-height:40px;transition:all .2s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:58px;border-radius:16px;background:#fff;border:1px solid var(--line);cursor:pointer;font-size:16.5px;font-weight:500;transition:border-color .2s,transform .2s,box-shadow .2s,background .2s}
+.opt:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(37,93,200,.6)}
+.opt .key{font-family:var(--mono);font-size:12px;width:26px;height:26px;border-radius:8px;background:var(--mist);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--slate)}
+.opt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt[aria-pressed=true] .key{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.react{min-height:34px;font-family:var(--hand);font-weight:600;font-size:24px;line-height:1.15;color:var(--blue);display:flex;gap:8px;align-items:flex-start;transform:rotate(-1deg);transform-origin:left}
+.react:not(:empty)::before{content:"↳";font-family:var(--sans);font-size:18px;margin-top:3px}
+.react.bad{color:var(--red)}
+.react.pop{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateX(-8px) rotate(-1deg)}to{opacity:1;transform:rotate(-1deg)}}
+.money{display:flex;gap:10px}
+.money select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;font:600 19px var(--sans);min-height:60px;padding:0 12px;cursor:pointer}
+.money .inp{font-family:var(--mono);font-size:24px}
+.pct{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.pct .rd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pct output{font-family:var(--mono);font-size:clamp(40px,5vw,60px);font-weight:500;letter-spacing:-.04em;color:var(--blue);line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin-top:12px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--blue) var(--p,44%),#E2E6F2 var(--p,44%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#E2E6F2}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--blue)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--blue);margin-top:-11px;box-shadow:0 6px 16px rgba(37,93,200,.4)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--slate2)}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center}
+.li b{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--blue)}
+.li .inp{font-size:17px;min-height:52px;padding:12px 16px}
+.nav{margin-top:34px;display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+.hint{font-size:13.5px;color:var(--slate)}
+.hint kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:#fff;color:var(--ink)}
+.skip{background:none;border:0;color:var(--slate);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;min-height:44px}
+.skip:hover{color:var(--blue)}
+/* chapter opener */
+.open{position:relative;background:radial-gradient(700px 360px at 85% -10%,rgba(37,93,200,.55),transparent 70%),var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);overflow:hidden;box-shadow:0 40px 100px -50px rgba(11,13,18,.7)}
+.open::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 80% 0%,#000 15%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 80% 0%,#000 15%,transparent 70%)}
+.open>*{position:relative}
+.open .bign{font-family:var(--serif);font-style:italic;font-size:clamp(96px,13vw,170px);line-height:.85;color:var(--sky);letter-spacing:-.03em}
+.open .lab{color:var(--slate2);margin-top:20px}.open .lab b{color:var(--sky)}
+.open h2{font-size:clamp(32px,4.2vw,54px);line-height:1.04;max-width:18ch}
+.open p.ld{margin-top:16px;font-size:19px;color:#C9D1E4;max-width:54ch}
+.open .c{color:var(--lime);margin-top:16px}
+.open .meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.open .meta span{border:1px solid var(--line2);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 13px;font-size:13.5px;color:#DDE3F0}
+.open .meta b{font-family:var(--mono);font-weight:500;color:#fff}
+.open .nav .hint{color:var(--slate2)}.open .hint kbd{background:transparent;color:#fff;border-color:var(--line2)}
+</style>
+<main class="stage" id="stage" aria-live="polite"></main>
+
+<style>
+/* ---------- BRAND FILE (letterhead) ---------- */
+.file{position:sticky;top:96px;align-self:start;background:#fff;border-radius:24px;border-top:6px solid var(--lime);box-shadow:0 40px 80px -46px rgba(11,13,18,.45),0 0 0 1px var(--line);padding:22px 22px 20px;overflow:hidden}
+.file .lh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.file .lh .apx{width:78px;height:32px}
+.file .lh span{font-size:11.5px;color:var(--slate);text-align:right;line-height:1.4}
+.fx{background:none;border:0;cursor:pointer;font-size:24px;width:40px;height:40px;border-radius:50%;display:none}
+.fname{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.05;margin-top:16px;padding-right:96px;overflow-wrap:anywhere}
+.fname.empty{color:#C9CFDF}
+.fsite{font-family:var(--mono);font-size:12.5px;color:var(--blue);margin-top:4px;overflow-wrap:anywhere}
+.frows{margin-top:14px}
+.fr{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fr span:first-child{color:var(--slate);flex:none}
+.fr span:last-child{font-weight:600;text-align:right;overflow-wrap:anywhere}
+.fr .num{color:var(--blue)}
+.ftags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ftags span{font-family:var(--mono);font-size:11.5px;background:rgba(37,93,200,.1);color:var(--blue);padding:3px 9px;border-radius:6px}
+.fempty{margin-top:16px;color:var(--slate);font-size:15px}
+.file .stamp{right:14px;top:72px;width:92px;height:92px;opacity:0;transform:rotate(-14deg) scale(1.7);transition:opacity .35s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.file .stamp.on{opacity:1;transform:rotate(-14deg) scale(1)}
+.file .c{margin-top:16px;font-size:1.25em}
+@media(max-width:1320px){.grid{grid-template-columns:200px minmax(0,1fr) 300px;gap:26px}.fname{font-size:26px}}
+@media(max-width:1180px){
+.grid{grid-template-columns:200px minmax(0,1fr)}
+.file{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:60;border-radius:0;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);overflow:auto}
+.file.show{transform:none;box-shadow:0 0 0 100vmax rgba(11,13,18,.45)}
+.fx{display:grid;place-items:center}
+.fbtn{display:inline-flex}
+}
+@media(max-width:860px){
+.strip{display:block}
+.grid{grid-template-columns:minmax(0,1fr);padding-top:20px}
+.stage{max-width:680px}
+.rail{display:none}
+.saved #savedTxt{display:none}
+.vol{display:none}
+}
+@media(max-width:600px){
+.bar .in{height:56px}.bar .apx{width:66px;height:28px}.strip{top:56px}
+.grid{padding:16px 16px 0;gap:0}
+.back{min-height:36px;margin-bottom:4px}
+.lab{gap:8px;margin-bottom:12px;font-size:13px}.lab i{flex-basis:20px}
+.qh{font-size:clamp(26px,7.4vw,32px);line-height:1.1}
+.help.c{font-size:1.25em;margin-top:10px}
+.field{margin-top:22px;gap:12px}
+.inp{font-size:18px;padding:14px 16px;min-height:56px;border-radius:14px}
+.ta{font-size:17px;min-height:140px}
+.opts{grid-template-columns:minmax(0,1fr);gap:8px}
+.opt{min-height:54px;padding:10px 14px;font-size:16px;border-radius:14px}
+.react{font-size:21px}
+.money{gap:8px}.money select{flex:none;width:88px;font-size:17px;min-height:56px}.money .inp{font-size:21px}
+.pct{padding:18px}
+.hint{display:none}
+.nav{position:sticky;bottom:0;z-index:20;margin:22px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(248,249,255,0),var(--mist) 28%);gap:6px 12px}
+.nav .btn{flex:1 1 100%;min-height:56px}
+.nav .skip{margin:0 auto}
+.open{border-radius:22px;padding:26px 22px}
+.open .bign{font-size:88px}
+.open h2{font-size:clamp(28px,8vw,34px)}
+.open p.ld{font-size:17px}
+.open .nav{position:static;margin:24px 0 0;padding:0;background:none}
+.open .stamp{position:static!important;display:block;width:88px!important;height:88px!important;margin:0 0 6px}
+.open h2[style]{padding-right:0!important}
+.file{width:100vw}
+.fname{font-size:26px}
+}
+@media(hover:none){.opt .key{display:none}.opt:hover{transform:none;box-shadow:none}}
+</style>
+<aside class="file" id="file" aria-label="Your brand file">
+<div class="lh"><svg class="apx" style="--ape:#1C5DC9;--xm:#0B0D12"><use href="#apex"/></svg><span>Brand file · Vol. 07<br><span id="fdate"></span></span><button class="fx" id="fx" type="button" aria-label="Close brand file">×</button></div>
+<div id="fbody"></div>
+</aside>
+</div>
+</div>
+
+<canvas id="fxc" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90"></canvas>
+
+<script>
+{
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfcJTBXyLqFZfkfXG9ZwysYeSUvAkw0DXtrbYDYRuDKoXrJQw/formResponse";
+const KEY="apex-onboard-v2";
+
+const CH=[
+ {n:"The company",t:"First, the paperwork.",s:"Who you are, how to reach you, and who signs off.",c:"The boring bit. It's short. We timed it."},
+ {n:"The product",t:"Now tell us what you sell.",s:"Products, margins, offers and the operational stuff that keeps you up at night.",c:"The more honest this is, the less of your money we spend finding out."},
+ {n:"The customer",t:"Who buys from you, and why?",s:"Your ideal customer, the problem you solve, and who else wants their attention.",c:"Most of our best ads start on this page."},
+ {n:"The goals",t:"Where are we taking this?",s:"Goals, targets, budget, and what success looks like to you.",c:"The part where you dream a little. Out loud."},
+ {n:"Marketing to date",t:"What's been tried already?",s:"Channels, wins, flops, and the tools that measure them.",c:"No judgement. We've seen worse. Probably."},
+ {n:"Website & tracking",t:"Where traffic turns into money.",s:"Or quietly doesn't. Tracking, checkout and the links we should study.",c:"Three questions. Usually the most expensive three."},
+ {n:"Creative",t:"The thumb-stopping department.",s:"What you're making now, what you already have, and what's off-limits.",c:"Our creative team is reading over your shoulder."},
+ {n:"Retention",t:"Bringing customers back.",s:"Email, WhatsApp, flows, and who handles the humans.",c:"The cheapest sale is always the second one."},
+ {n:"Access & process",t:"Last chapter. The keys.",s:"Who grants access, where your assets live, and the dates that matter.",c:"Almost done. The good kind of almost."}
+];
+
+const Q=[
+ {k:"brand",s:0,id:314104256,t:"text",req:1,q:"What's the brand called?",ph:"e.g. Kaavya Living",help:"The name on the box, not the one on the GST certificate."},
+ {k:"site",s:0,id:486022067,t:"url",req:1,q:"Where does {brand} live online?",ph:"yourbrand.com",help:"Website or store URL. We'll be studying it properly after this."},
+ {k:"name",s:0,id:1112549290,t:"text",req:1,q:"And who are we talking to?",ph:"Your full name",help:"So the team knows who to thank."},
+ {k:"role",s:0,id:1860948721,t:"text",req:1,q:"What's your role at {brand}, {first}?",ph:"Type it, or tap one below",chips:["Founder","Co-founder","Marketing head","Growth manager","Brand manager"]},
+ {k:"email",s:0,id:1083929318,t:"email",req:1,q:"Best business email for you?",ph:"you@yourbrand.com",help:"Where the kick-off invite, reports and good news will land."},
+ {k:"phone",s:0,id:1652645020,t:"tel",req:1,q:"Phone or WhatsApp, with country code.",ph:"+91 98765 43210",help:"Your WhatsApp group with the team gets made on day one."},
+ {k:"gst",s:0,id:1880968740,t:"gst",req:1,q:"Your GSTIN, please.",ph:"24ABCDE1234F1Z5",help:"15 characters. We check it as you type, so you don't have to."},
+ {k:"dm",s:0,id:380924849,t:"text",req:1,q:"Who has the final say on marketing and budget approvals?",ph:"Name and role",chips:["Me","My co-founder","Our CEO"]},
+ {k:"where",s:0,id:871184620,t:"multi",req:1,other:1,q:"Where do you sell?",opts:["India","International","Both"],help:"Pick all that apply."},
+ {k:"cat",s:0,id:69740999,t:"single",req:1,other:1,q:"Which best describes the business?",opts:["D2C / E-commerce","Retail","Services"]},
+
+ {k:"prod",s:1,id:91352419,t:"long",req:1,q:"What do you sell?",ph:"e.g. Handmade cotton kurtas and co-ord sets, plus a small home-linen range.",help:"Your main products or services. Explain it like we're a new customer."},
+ {k:"sku",s:1,id:1511051794,t:"list",n:5,req:1,q:"Which 3 to 5 products should we push first?",ph:"Product name or link",help:"Hero SKUs get the budget first. Links help a lot. (80/20, remember?)"},
+ {k:"aov",s:1,id:55084186,t:"money",req:0,q:"What does a typical order come to?",help:"Your average order value. A rough number is fine."},
+ {k:"margin",s:1,id:770491184,t:"pct",req:0,q:"Roughly what are your gross or contribution margins?",help:"Drag it. Nobody's auditing you. Yet."},
+ {k:"rev",s:1,id:555921462,t:"single",req:0,q:"Where's monthly revenue right now?",opts:["Pre-revenue","Below ₹5L","₹5L–₹10L","₹10L–₹25L","₹25L–₹50L","₹50L–₹1Cr","Above ₹1Cr","Prefer to discuss"]},
+ {k:"usp",s:1,id:1296042013,t:"long",req:1,q:"What makes {brand} different from everything else in the feed?",ph:"The thing only you can say…",help:"Your USP. Fair warning: “premium quality” doesn't count. Everyone says that."},
+ {k:"offers",s:1,id:1414974017,t:"long",req:0,q:"Any offers, bundles, discounts or launches running or planned?",ph:"e.g. Buy 2 get 1 on co-ords till the 15th; festive line in October."},
+ {k:"ops",s:1,id:1494712634,t:"long",req:1,q:"Anything operational that could slow us down?",ph:"e.g. COD is 70% of orders, RTO around 25%, restock takes 3 weeks.",help:"Stock, fulfilment, shipping, COD, RTO, cancellations, returns. Better now than at 2x spend.",chips:["None that we know of"]},
+
+ {k:"icp",s:2,id:1277640078,t:"long",req:1,q:"Describe your ideal customer.",ph:"e.g. Women, 25–38, metro cities, buys on Instagram, cares about fabric more than price.",help:"Age, location, interests, how they shop. Paint us a picture."},
+ {k:"pain",s:2,id:397642181,t:"long",req:1,q:"What problem does your product solve for them?",ph:"Before {brand}, they had to…",help:"The pain, not the feature."},
+ {k:"why",s:2,id:534006866,t:"long",req:1,q:"Why do customers pick you over the alternatives?",help:"In their words, if you have them. Reviews count."},
+ {k:"comp",s:2,id:384403435,t:"list",n:5,req:0,q:"Who are your top 5 competitors?",ph:"Brand + website or Instagram link",help:"Brands at your level, not the giants who outspend everyone."},
+ {k:"obj",s:2,id:1324012695,t:"long",req:0,q:"What do people say when they don't buy?",ph:"“Too expensive.” “Not sure about the size.” “Never heard of you.”",help:"Every objection is a future ad."},
+ {k:"assets",s:2,id:1939596792,t:"long",req:0,q:"Got brand guidelines, logos or a catalogue? Drop the links.",ph:"Google Drive, Dropbox or any folder we can open",help:"So our designers don't have to guess your hex codes."},
+
+ {k:"goals",s:3,id:1000163706,t:"list",n:3,req:1,q:"Your top 3 goals for the next 3 to 6 months.",ph:"A goal you'd celebrate",help:"Specific beats inspiring. “₹25L/month by March” beats “grow a lot”."},
+ {k:"prio",s:3,id:219293773,t:"single",req:1,other:1,q:"If you could only pick one priority, which is it?",opts:["Revenue growth","Profitable customer acquisition","Lower CAC","Improve ROAS","Increase repeat purchases / retention","Launch a product","Improve conversion rate"]},
+ {k:"target",s:3,id:999107229,t:"money",req:0,q:"What monthly revenue are you working towards?",help:"The number on the sticky note on your monitor."},
+ {k:"budget",s:3,id:1676596170,t:"money",req:1,q:"And your monthly marketing and ad budget?",help:"Ad spend you're planning, not our fee."},
+ {k:"bench",s:3,id:1136662373,t:"long",req:0,q:"Any target numbers for ROAS, CAC, CPL or conversion rate?",ph:"e.g. ROAS 3x+, CAC under ₹600, CVR around 2%",help:"“We just want it to be profitable” is also an answer."},
+ {k:"win",s:3,id:1597006785,t:"long",req:1,q:"Six months from now, what makes you say “hiring Apex was the right call”?",help:"How you'll measure us. We'll hold ourselves to it."},
+
+ {k:"chan",s:4,id:434407208,t:"multi",req:1,other:1,q:"Which channels are live right now?",opts:["Meta Ads","Google Ads","TikTok","Influencer / UGC","Organic Social","SEO","Email","WhatsApp","Affiliate"],help:"Pick all that apply."},
+ {k:"worked",s:4,id:730443739,t:"long",req:0,q:"What's worked best so far?",ph:"Campaigns, audiences, offers, creatives…",help:"A Google Drive link to your winners is pure gold."},
+ {k:"flop",s:4,id:1009125667,t:"long",req:1,q:"And what hasn't? What are your biggest marketing headaches?",help:"Vent freely. This is a safe space."},
+ {k:"reports",s:4,id:128916424,t:"url",req:0,q:"Links to recent campaign reports or dashboards?",ph:"Paste a link",help:"Recommended. Saves us a week of guessing."},
+ {k:"tools",s:4,id:1459772622,t:"multi",req:0,other:1,q:"Which analytics or attribution tools are you using?",opts:["GA4","Meta Pixel / CAPI","Google Tag Manager","Shopify Analytics","CRM","Not sure"]},
+
+ {k:"track",s:5,id:2110812058,t:"single",req:1,q:"Is conversion tracking set up and tested?",opts:["Yes","Partially","No","Not sure"]},
+ {k:"issues",s:5,id:1124250237,t:"long",req:0,q:"Any known website or checkout issues hurting conversion?",ph:"e.g. Slow on mobile, COD option hidden, coupon field breaks sometimes."},
+ {k:"links",s:5,id:323214763,t:"long",req:0,q:"Any website, analytics or store links the team should look at?",ph:"Paste links, one per line"},
+
+ {k:"formats",s:6,id:1817340441,t:"multi",req:1,other:1,q:"Which creative formats are you using right now?",opts:["Static images","Carousels","Reels / short videos","UGC","Founder videos","Product demos","Testimonials"]},
+ {k:"lib",s:6,id:1777810722,t:"single",req:1,q:"Do you have product photos, videos, UGC or testimonials already?",opts:["Yes, organised library","Yes, but scattered","Limited","No"]},
+ {k:"avoid",s:6,id:459818158,t:"long",req:1,q:"Any rules, claims, words, visuals or competitor mentions we should avoid?",ph:"e.g. Never say “cheap”. No health claims. Don't name Brand X.",help:"Legal says no, founder says never, that kind of thing.",chips:["None, we're relaxed"]},
+
+ {k:"crmuse",s:7,id:541339490,t:"single",req:1,q:"Do you use email or WhatsApp marketing today?",opts:["Both","Email only","WhatsApp only","Neither"]},
+ {k:"crm",s:7,id:571275422,t:"text",req:0,q:"Which CRM, email or WhatsApp tools?",ph:"Type, or tap to add",chips:["Klaviyo","Shopify Email","Interakt","WATI","Gallabox","Mailchimp"],add:1},
+ {k:"flows",s:7,id:1548778433,t:"long",req:0,q:"Any repeat-purchase, loyalty, abandoned-cart or win-back flows running?",ph:"What's live, and roughly how it performs",help:"If it's “one abandoned-cart email from 2022”, that's fine."},
+ {k:"ret",s:7,id:630827504,t:"long",req:0,q:"What are your biggest retention or customer support challenges?"},
+ {k:"support",s:7,id:1533298751,t:"text",req:1,q:"Who handles customer support, fulfilment and returns?",ph:"e.g. In-house team of 2 + Shiprocket"},
+
+ {k:"plat",s:8,id:1296914866,t:"multi",req:1,other:1,q:"Which platforms will we need access to?",opts:["Meta Business Manager / Ads","Google Ads","GA4","GTM","Shopify / Website","CRM","Email / WhatsApp platform","Social accounts"],help:"For the scope we've agreed. Pick all that apply."},
+ {k:"granter",s:8,id:1898186699,t:"text",req:1,q:"Who can grant us that access?",ph:"Name, role and phone",chips:["Me"]},
+ {k:"drive",s:8,id:1608769074,t:"url",req:0,q:"Link to your content folder on Google Drive.",ph:"https://drive.google.com/…",help:"Ideally two folders: Photos (product shots, creatives, by category) and Videos (shoots, influencer content, ads), each in subfolders."},
+ {k:"access",s:8,id:1528839300,t:"url",req:0,q:"Link to your access document.",ph:"https://docs.google.com/…",help:"A doc with logins and access details, shared only with the Apex team. Please don't type passwords here. Where a platform allows it, we'll ask for partner access instead."},
+ {k:"approver",s:8,id:1530140044,t:"text",req:1,q:"Who approves strategy, budgets and campaign changes?",ph:"Name and role",chips:["Me","Same as above"]},
+ {k:"dates",s:8,id:430981836,t:"long",req:0,q:"Any launches, sales or seasonal dates coming up?",ph:"e.g. New collection on 10 Jan, EOSS in Feb, Valentine's bundle",help:"Diwali, EOSS, a product drop, your brand's birthday sale…"},
+ {k:"else",s:8,id:1261025989,t:"long",req:0,q:"Last one. Anything else we should know before kick-off?",help:"Pet peeves, past agency trauma, favourite chai order. All useful."}
+];
+
+const GST_STATES={"01":"Jammu & Kashmir","02":"Himachal Pradesh","03":"Punjab","04":"Chandigarh","05":"Uttarakhand","06":"Haryana","07":"Delhi","08":"Rajasthan","09":"Uttar Pradesh","10":"Bihar","11":"Sikkim","12":"Arunachal Pradesh","13":"Nagaland","14":"Manipur","15":"Mizoram","16":"Tripura","17":"Meghalaya","18":"Assam","19":"West Bengal","20":"Jharkhand","21":"Odisha","22":"Chhattisgarh","23":"Madhya Pradesh","24":"Gujarat","26":"Dadra & Nagar Haveli and Daman & Diu","27":"Maharashtra","29":"Karnataka","30":"Goa","31":"Lakshadweep","32":"Kerala","33":"Tamil Nadu","34":"Puducherry","35":"Andaman & Nicobar","36":"Telangana","37":"Andhra Pradesh","38":"Ladakh"};
+const REV_MID={"Below ₹5L":250000,"₹5L–₹10L":750000,"₹10L–₹25L":1750000,"₹25L–₹50L":3750000,"₹50L–₹1Cr":7500000,"Above ₹1Cr":12000000};
+const PHASE=v=>({"Pre-revenue":1,"Below ₹5L":1,"₹5L–₹10L":1,"₹10L–₹25L":2,"₹25L–₹50L":2,"₹50L–₹1Cr":3,"Above ₹1Cr":3})[v];
+const PHASE_TXT=["","Phase 1. The “fight or die trying” phase.","Phase 2. The “it works, now why is everything breaking?” phase.","Phase 3. The “customers love you, now don't mess it up” phase."];
+
+const STEPS=[{kind:"intro"}];
+CH.forEach((c,ci)=>{STEPS.push({kind:"chapter",s:ci});Q.forEach((q,qi)=>{if(q.s===ci)STEPS.push({kind:"q",qi})})});
+STEPS.push({kind:"review"},{kind:"done"});
+const REVIEW=STEPS.length-2;
+
+let st={i:0,a:{},o:{},sent:false,ok:true};
+let toReview=false;
+try{const p=JSON.parse(localStorage.getItem(KEY)||"null");if(p){st.a=p.a||{};st.o=p.o||{};st.last=p.i||0;st.sent=!!p.sent}}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:st.a,o:st.o,i:st.i,sent:st.sent}));$("savedTxt").textContent="saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const first=()=>(st.a.name||"").trim().split(/\s+/)[0]||"";
+const brand=()=>(st.a.brand||"").trim();
+const fill=s=>s.replace("{brand}",brand()||"your brand").replace(", {first}",first()?", "+first():"").replace("{first}",first());
+const val=q=>st.a[q.k]??"";
+const filled=q=>{const v=val(q);if(Array.isArray(v))return v.some(x=>String(x).trim())&&(!v.includes("__other")||(st.o[q.k]||"").trim()!=="");if(v==="__other")return (st.o[q.k]||"").trim()!=="";return String(v).trim()!==""};
+const inr=n=>{if(!isFinite(n)||n<=0)return"";if(n>=1e7)return+(n/1e7).toFixed(2)+" Cr";if(n>=1e5)return+(n/1e5).toFixed(2)+"L";return n.toLocaleString("en-IN")};
+const amt=v=>parseFloat(String(v||"").replace(/[^\d.]/g,""))||0;
+const cur=v=>(String(v||"").match(/^[^\d\s]+/)||["₹"])[0];
+const okGST=v=>/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(v);
+const answerText=q=>{const v=val(q),o=st.o[q.k]||"";if(Array.isArray(v))return v.filter(x=>String(x).trim()).map(x=>x==="__other"?"Other: "+o:x).join(q.t==="list"?"\n":", ");if(v==="__other")return"Other: "+o;return String(v)};
+const done=()=>Q.filter(filled).length;
+const pct=()=>Math.round(done()/Q.length*100);
+
+const STAMP=(top,mid)=>`<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sc${top.length}" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1"/><text font-family="Inter Tight, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.5" fill="currentColor"><textPath href="#sc${top.length}">${top}</textPath></text><text x="60" y="68" text-anchor="middle" font-family="Instrument Serif, serif" font-style="italic" font-size="24" fill="currentColor">${mid}</text></svg>`;
+
+/* ---------- handwritten reactions ---------- */
+function react(q){
+ const v=val(q), s=typeof v==="string"?v.trim():v;
+ if(q.t==="gst"){if(!s)return"";if(s==="Not applicable")return"No problem. We'll sort the paperwork on the call.";if(s.length<15)return(15-s.length)+" to go…";if(!okGST(s))return["Hmm, that doesn't look like a valid GSTIN. Double-check?",1];const n=GST_STATES[s.slice(0,2)];return"Checks out. "+(n?"Registered in "+n+". ":"")+"Proper business. Love that."}
+ if(Array.isArray(s)&&!s.some(x=>String(x).trim()))return"";
+ if(!s)return"";
+ switch(q.k){
+  case"brand":return s+". Already sounds like a ₹1 Cr/month brand.";
+  case"site":return/\./.test(s)?"Noted. We'll be poking around "+s.replace(/^https?:\/\//,"").replace(/\/$/,"")+" very soon.":["That doesn't look like a URL yet.",1];
+  case"name":return first()?"Nice to meet you, "+first()+".":"";
+  case"role":return/founder/i.test(s)?"Founder to founder, then. Our favourite kind of call.":"Noted.";
+  case"email":return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)?(/@(gmail|yahoo|hotmail|outlook)\./i.test(s)?"Works. A brand-domain email looks fancier on invoices, though.":"Perfect."):["That email looks a bit off.",1];
+  case"phone":{const d=s.replace(/\D/g,"");return d.length<10?["A few digits short?",1]:(s.startsWith("+")?"WhatsApp group: pending. You've been warned.":["Add the country code, like +91.",1])}
+  case"dm":return s==="Me"?"Love a short approval chain.":"Noted. We'll make sure they're on the kick-off call.";
+  case"where":return s.includes("International")||s.includes("Both")?"Global ambitions. The time zones will be fun.":"India first. Plenty of runway here.";
+  case"cat":return s==="D2C / E-commerce"?"Home turf. This is literally what we do all day.":"Good to know. We'll adjust the playbook.";
+  case"sku":{const n=s.filter(x=>x.trim()).length;return n>=3?n+" heroes picked. The budget knows where to go.":n+" so far. 3 to 5 is the sweet spot."}
+  case"aov":{const n=amt(s);return n?cur(s)+inr(n)+" per order. "+(n>=2000?"Healthy. Room to spend on acquisition.":"We'll be thinking about bundles."):""}
+  case"margin":{if(s==="Not sure")return"Honest. Working this out is week-one stuff.";const n=parseInt(s);return n<30?"Tight. We'll be careful with CAC.":n<60?"Healthy. Room to scale.":"Ooh. Plenty of room to play."}
+  case"rev":{const p=PHASE(s);return p?PHASE_TXT[p]:"Fair. We'll talk numbers on the call."}
+  case"usp":return/premium quality/i.test(s)?["We said “premium quality” doesn't count. Keep digging.",1]:(s.length>60?"Now that's a hook. Writing it down.":"Good start. One more sentence?");
+  case"goals":{const n=s.filter(x=>x.trim()).length;return n===3?"Three goals. We like a client who can count.":n+" of 3."}
+  case"target":{const t=amt(s),r=REV_MID[st.a.rev];if(!t)return"";return r?"That's about "+(+Math.max(1,t/r).toFixed(1))+"x where you are now. Ambitious. We like you.":cur(s)+inr(t)+" a month. Noted, and circled.";}
+  case"budget":{const b=amt(s),t=amt(st.a.target);if(!b)return"";return t?"To hit "+cur(s)+inr(t)+" on "+cur(s)+inr(b)+", that's a blended ROAS of about "+(t/b).toFixed(1)+"x. Noted.":cur(s)+inr(b)+" a month to work with. Noted.";}
+  case"chan":return s.length>=5?s.length+" channels. Busy. We'll find which ones actually pay.":s.length+" live. Focus is underrated.";
+  case"track":return({"Yes":"Music to our ears. We'll still test it. Trust, but verify.","Partially":"The most common answer. We'll close the gaps in week one.","No":"Honest. Fixing this comes before spending a rupee.","Not sure":"That's a “no” wearing a hat. We'll check."})[s];
+  case"lib":return({"Yes, organised library":"A client with folders. Rare. Treasured.","Yes, but scattered":"Like most of us. We'll organise it.","Limited":"That's what Hook House is for.","No":"Clean slate. Our creative team just got excited."})[s];
+  case"crmuse":return s==="Neither"?"That's money on the table. Good news: easy money.":"Good. We'll see how hard it's working.";
+  case"plat":return s.length+" platform"+(s.length>1?"s":"")+". We'll send a step-by-step access guide.";
+  case"else":return"Thank you. Genuinely.";
+ }
+ if(q.t==="long"){const w=s.split(/\s+/).length;return w<6?"Keep going, the good stuff is usually in sentence two.":w<40?w+" words. This is helpful.":w+" words. The team will love you."}
+ return"";
+}
+
+/* ---------- cover ---------- */
+function rCover(){
+ const back=done()>0&&!st.sent;
+ const toc=CH.map((c,i)=>{const n=Q.filter(q=>q.s===i).length;return`<div class="tr"><span class="n">0${i+1}</span><span>${c.n}</span><span class="d"></span><span class="p">${n} q</span></div>`}).join("");
+ return`<nav class="hnav"><svg class="apx hlogo" viewBox="0 0 168 70" role="img" aria-label="Apex Consulting"><path class="l1" d="M14.3886 52.0988H0.000976562V20.83H31.7791L43.0614 52.0988H28.695L26.8205 46.8113H16.2631L14.3886 52.0988ZM10.477 39.4371H24.2032L21.5436 31.6703L10.4805 39.4371H10.477Z"/><path class="l2" d="M35.0674 20.83H66.0886C70.2443 20.83 73.438 21.8451 75.6662 23.8716C77.8944 25.9018 79.0085 28.4093 79.0085 31.4015C79.0085 34.3936 77.951 36.8092 75.836 38.8606C73.721 40.9084 71.1745 41.934 68.1965 41.934C65.7137 41.934 63.2379 41.0251 60.7693 39.2072L71.4291 52.0952H46.4028L35.0674 20.83ZM50.7071 27.5923L57.0379 34.5598C57.4624 34.6695 61.5898 34.5598 61.9612 34.5598C63.0399 34.5598 63.9135 34.2309 64.5784 33.5766C65.2433 32.9223 65.5793 32.0593 65.5793 30.9947C65.5793 29.9302 65.2963 29.1132 64.7269 28.5048C64.1575 27.8965 63.3511 27.5923 62.3007 27.5923H50.7071Z"/><path class="l3" d="M121.435 37.1415L109.597 52.1022L74.9189 51.9925L82.6291 20.7485L109.597 20.8334L121.435 35.4333L96.9956 28.6815V32.5543H105.763V40.4024H96.9956V44.254L121.435 37.1415Z"/><path class="lx" d="M123.856 36.2822L111.17 20.8335H126.877L131.666 26.5914L136.242 20.8335L167.939 0.691507L139.563 36.1974L166.581 69.0683L136.904 52.0988L131.754 45.8917L126.795 52.0988H111.173L123.86 36.2787L123.856 36.2822Z"/></svg><span class="vol">Client onboarding · Vol. 07</span></nav>
+ <div class="cw">
+  <div>
+   <p class="prep"><i></i>Prepared for: <b>${esc(brand()||"our newest brand")}</b></p>
+   <h1>${back?`Welcome back${first()?", "+esc(first()):""}. Your brief is right where you left it.`:"Welcome to Apex. Let's write your brand's next chapter."}</h1>
+   <p class="punch">${back?`${done()} of ${Q.length} answered. <span class="pm">${pct()>60?"Nearly there.":"Good start."}</span>`:`Fifteen minutes. <span class="pm">Nine short chapters.</span>`}</p>
+   <p class="lede">${back?"Pick up from the next unanswered question, or look over everything first. Nothing's been lost, it all saved as you went.":`Most agencies send a 55-question Google Form at this point. We'd rather you enjoyed it. One question at a time, it <span class="k">saves as you go,</span> and by the last page your team knows ${esc(brand()||"your brand")} almost as well as you do.`}</p>
+   <p class="c">${back?"We kept your seat warm.":"It's also the fastest way to your first ad. No pressure."}</p>
+   <div class="cta">
+    <button class="btn big" type="button" data-go="${back?Math.max(1,st.last||1):1}">${back?"Continue the brief":"Start the brief"} <span class="ar">→</span></button>
+    ${back?`<button class="btn ghost" type="button" data-go="${REVIEW}">Review my answers</button><button class="link" type="button" data-reset="1">Start fresh</button>`:`<small>Press <b>Enter ↵</b> to begin.</small>`}
+   </div>
+  </div>
+  <div class="toc" aria-label="Contents">
+   <div class="lh"><svg class="apx" style="--ape:#1C5DC9;--xm:#0B0D12"><use href="#apex"/></svg><span>Onboarding brief<br>Vol. 07</span></div>
+   <h3>Contents</h3>${toc}
+   <p class="c">Chapter 4 is the fun one.</p>
+   ${STAMP("ONBOARDING · APEX · VOL 07 · ","day 1")}
+  </div>
+ </div>`;
+}
+
+/* ---------- workspace parts ---------- */
+const curCh=()=>{const s=STEPS[st.i];return s.kind==="q"?Q[s.qi].s:s.kind==="chapter"?s.s:9};
+function rail(){
+ const c=curCh();
+ $("toc").innerHTML=CH.map((ch,i)=>{const qs=Q.filter(q=>q.s===i),d=qs.filter(filled).length,all=d===qs.length;return`<button type="button" class="ch ${i===c?"on":""} ${all?"done":""}" data-ch="${i}"><span class="n">${i===c?'<svg class="xmk" aria-hidden="true"><use href="#xmk"/></svg>':"0"+(i+1)}</span><span class="t">${ch.n}</span><span class="p">${all?"✓":d+"/"+qs.length}</span></button>`}).join("")+`<button type="button" class="ch fin ${c===9?"on":""}" data-ch="9"><span class="n">10</span><span class="t">Review & send</span><span class="p"></span></button>`;
+ const p=pct();$("meter").style.width=p+"%";$("mpct").textContent=p+"%";$("fpct").textContent=p+"%";
+ $("prog").style.width=(st.i/(STEPS.length-1)*100)+"%";
+ const cc=c>8?null:CH[c];
+ $("strip").innerHTML=`<div class="sl"><span>${cc?`<span class="num">0${c+1}</span> <b>${cc.n}</b>`:"<b>Review & send</b>"}</span><span>${p}% complete</span></div><div class="segs">${CH.map((x,i)=>{const qs=Q.filter(q=>q.s===i);return`<i class="${i===c?"on":""}"><b style="width:${qs.filter(filled).length/qs.length*100}%"></b></i>`}).join("")}</div>`;
+}
+function file(){
+ const a=st.a,b=brand(),p=PHASE(a.rev),t=amt(a.target),bu=amt(a.budget);
+ const row=(k,v,n)=>v?`<div class="fr"><span>${k}</span><span class="${n?"num":""}">${esc(v)}</span></div>`:"";
+ const one=k=>a[k]==="__other"?st.o[k]:a[k];
+ const rows=[row("Contact",[a.name,a.role].filter(Boolean).join(", ")),row("Category",one("cat")),row("Sells in",Array.isArray(a.where)?a.where.filter(x=>x!=="__other").join(", "):""),row("Revenue now",a.rev),row("Avg. order",amt(a.aov)?cur(a.aov)+inr(amt(a.aov)):"",1),row("Margin",a.margin,1),row("Target",t?cur(a.target)+inr(t)+"/mo":"",1),row("Ad budget",bu?cur(a.budget)+inr(bu)+"/mo":"",1),row("ROAS needed",t&&bu?(t/bu).toFixed(1)+"x":"",1),row("Priority",one("prio")),row("Tracking",a.track)].join("");
+ const ch=Array.isArray(a.chan)&&a.chan.length?`<div class="ftags">${a.chan.map(x=>`<span>${esc(x==="__other"?(st.o.chan||"Other"):x)}</span>`).join("")}</div>`:"";
+ $("fbody").innerHTML=`${STAMP("APEX · BRAND FILE · VOL 07 · ",p?"Phase "+p:"—").replace('class="stamp"',`class="stamp ${p?"on":""}"`)}
+ <div class="fname ${b?"":"empty"}">${esc(b||"Your brand here")}</div>
+ ${a.site?`<div class="fsite">${esc(a.site)}</div>`:""}
+ ${rows?`<div class="frows">${rows}</div>${ch}`:`<p class="fempty">This page fills in as you answer. It's what your Apex team reads before kick-off.</p>`}
+ <p class="c">${pct()===100?"Complete. Chef's kiss.":pct()>50?"Over halfway. The team's already curious.":"Filling in nicely."}</p>`;
+ $("fdate").textContent=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+}
+
+function rChapter(s){
+ const c=CH[s],qs=Q.filter(q=>q.s===s),req=qs.filter(q=>q.req).length;
+ return`<div class="open enter">
+ <div class="bign">0${s+1}</div>
+ <div class="lab"><b><svg class="xmk" aria-hidden="true"><use href="#xmk"/></svg>Chapter 0${s+1} of 09</b><i></i>${c.n}</div>
+ <h2>${c.t}</h2>
+ <p class="ld">${c.s}</p>
+ <p class="c">${c.c}</p>
+ <div class="meta"><span><b>${qs.length}</b> questions</span><span><b>${req}</b> required</span><span>about <b>${Math.max(1,Math.round(qs.length*.3))}</b> min</span></div>
+ <div class="nav"><button class="btn" type="button" data-next="1">Begin chapter 0${s+1} <span class="ar">→</span></button><span class="hint">or press <kbd>Enter ↵</kbd></span></div>
+ </div>`;
+}
+
+function rQ(qi){
+ const q=Q[qi],v=val(q),qs=Q.filter(x=>x.s===q.s),num=qs.indexOf(q)+1,L="ABCDEFGHIJ";
+ let f="";
+ if(q.t==="single"||q.t==="multi"){
+  const sel=x=>q.t==="multi"?(Array.isArray(v)&&v.includes(x)):v===x;
+  const all=q.opts.concat(q.other?["__other"]:[]);
+  f=`<div class="opts" role="group" aria-label="Options">${all.map((o,i)=>`<button type="button" class="opt" data-opt="${esc(o)}" aria-pressed="${sel(o)}"><span class="key">${L[i]}</span><span>${o==="__other"?"Other…":esc(o)}</span></button>`).join("")}</div>${q.other?`<input class="inp" id="other" placeholder="Tell us more" value="${esc(st.o[q.k]||"")}" style="${sel("__other")?"":"display:none"}" aria-label="Other">`:""}`;
+ }else if(q.t==="long"){
+  f=`<textarea class="inp ta" id="f" rows="4" placeholder="${esc(fill(q.ph||"Type here…"))}" aria-label="${esc(fill(q.q))}">${esc(v)}</textarea>`;
+ }else if(q.t==="list"){
+  const arr=Array.isArray(v)?v:[];
+  f=`<div class="list">${Array.from({length:q.n},(_,i)=>`<div class="li"><b>0${i+1}</b><input class="inp" data-li="${i}" placeholder="${esc(q.ph)}" value="${esc(arr[i]||"")}" aria-label="Item ${i+1}"></div>`).join("")}</div>`;
+ }else if(q.t==="money"){
+  const c=cur(v),n=amt(v);
+  f=`<div class="money"><select id="cur" aria-label="Currency">${["₹","$","€","£","AED "].map(x=>`<option ${x.trim()===c.trim()?"selected":""}>${x}</option>`).join("")}</select><input class="inp" id="f" inputmode="numeric" placeholder="4,50,000" value="${n?n.toLocaleString("en-IN"):""}" aria-label="Amount"></div>`;
+ }else if(q.t==="pct"){
+  const ns=v==="Not sure",n=parseInt(v)||40;
+  f=`<div class="pct"><div class="rd"><span style="color:var(--slate)">Margin</span><output id="po">${ns?"?":(v?n+"%":"—")}</output></div><input type="range" id="f" min="0" max="90" step="5" value="${n}" style="--p:${n/90*100}%" aria-label="Margin percent"><div class="ticks"><span>0%</span><span>30%</span><span>60%</span><span>90%</span></div></div><div class="chips"><button type="button" class="chip" id="ns" aria-pressed="${ns}">Not sure</button></div>`;
+ }else{
+  const type={email:"email",tel:"tel",url:"url"}[q.t]||"text";
+  f=`<input class="inp" id="f" type="${type}" ${q.t==="gst"?'maxlength="15" style="font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase"':""} placeholder="${esc(q.ph||"")}" value="${esc(v||(q.t==="tel"?"+91 ":""))}" autocomplete="${({name:"name",email:"email",phone:"tel",site:"url",brand:"organization",role:"organization-title"})[q.k]||"off"}" aria-label="${esc(fill(q.q))}">`;
+ }
+ const chips=q.chips?`<div class="chips">${q.chips.map(c=>`<button type="button" class="chip" data-chip="${esc(c)}">${q.add?"+ ":""}${esc(c)}</button>`).join("")}</div>`:"";
+ const n=q.opts?q.opts.length+(q.other?1:0):0;
+ const hint=q.t==="long"?`<kbd>Ctrl</kbd> + <kbd>Enter ↵</kbd> to continue`:q.t==="single"?`press <kbd>A</kbd>–<kbd>${L[n-1]}</kbd> to choose`:q.t==="multi"?`letters to toggle, <kbd>Enter ↵</kbd> to continue`:`press <kbd>Enter ↵</kbd>`;
+ return`<button class="back" type="button" data-prev="1">← Back</button>
+ <div class="enter">
+ <div class="lab"><b><svg class="xmk" aria-hidden="true"><use href="#xmk"/></svg>0${q.s+1}.${String(num).padStart(2,"0")}</b><i></i>${CH[q.s].n} · ${num} of ${qs.length}<em>${q.req?"required":"optional"}</em></div>
+ <h2 class="qh">${esc(fill(q.q))}${q.req?' <span class="rq">*</span>':""}</h2>
+ ${q.help?`<p class="help c">${esc(fill(q.help))}</p>`:""}
+ <div class="field">${f}${chips}${q.t==="gst"?`<div><button class="skip" type="button" data-na="1">Not registered for GST?</button></div>`:""}<div class="react" id="react"></div></div>
+ <div class="nav"><button class="btn" type="button" data-next="1">${toReview?"Back to review":"Next"} <span class="ar">→</span></button>${q.req?"":`<button class="skip" type="button" data-skip="1">Skip this one</button>`}<span class="hint">${hint}</span></div>
+ </div>`;
+}
+
+function rReview(){
+ const miss=Q.filter(q=>q.req&&!filled(q));
+ return`<button class="back" type="button" data-prev="1">← Back</button><div class="enter">
+ <div class="lab"><b><svg class="xmk" aria-hidden="true"><use href="#xmk"/></svg>10</b><i></i>Review & send</div>
+ <h2 class="qh">${miss.length?`Nearly there. <span class="k">${miss.length} to go.</span>`:`That's the whole brief. <span class="k">Look it over.</span>`}</h2>
+ <p class="help c">${miss.length?"Tap anything in red to fill it in. You'll come straight back here.":"Fix anything that looks off, then send it to your team."}</p>
+ <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px">
+ ${CH.map((c,ci)=>`<section style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:8px 22px 4px">
+ <div class="lab" style="margin:14px 0 6px"><b>0${ci+1}</b><i></i>${c.n}</div>
+ ${Q.filter(q=>q.s===ci).map(q=>{const ok=filled(q),bad=q.req&&!ok;return`<button type="button" data-edit="${Q.indexOf(q)}" style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:13px 0;cursor:pointer;min-height:44px"><span><span style="display:block;font-size:14px;color:${bad?"var(--red)":"var(--slate)"}">${esc(fill(q.q))}${q.req?" *":""}</span><span style="display:block;font-size:16px;font-weight:500;white-space:pre-line;overflow-wrap:anywhere;color:${ok?"var(--ink)":"#A9B0C2"}">${ok?esc(answerText(q)):(bad?"Needs an answer":"Skipped")}</span></span><span style="font-size:13px;color:var(--blue);font-weight:600">Edit</span></button>`}).join("")}</section>`).join("")}
+ </div>
+ <div class="nav"><button class="btn big" type="button" id="send" ${miss.length?"disabled":""}>Send my brief to Apex <span class="ar">→</span></button><span class="c" style="font-size:1.3em">${miss.length?"Fill in the red ones first.":"No take-backs. (There are take-backs. Just message us.)"}</span></div>
+ </div>`;
+}
+
+function rDone(){
+ const ok=st.ok;
+ return`<div class="enter">
+ <div class="open" style="padding-bottom:clamp(28px,5vw,48px)">
+ ${STAMP("APEX · RECEIVED · VOL 07 · ","filed").replace('class="stamp"','class="stamp" style="right:28px;top:28px;color:var(--lime);width:120px;height:120px;animation:stampin .55s cubic-bezier(.3,1.6,.5,1) .5s both"')}
+ <div class="lab"><b><svg class="xmk" aria-hidden="true"><use href="#xmk"/></svg>Filed</b><i></i>${done()} answers, ${pct()}% complete</div>
+ <h2 style="padding-right:120px">${esc(brand()||"Your brand")}'s brief is <span class="k" style="color:var(--sky)">with the team.</span></h2>
+ <p class="ld">${ok?`Thank you${first()?", "+esc(first()):""}. That was the hard part, and you did it properly. From here, the heavy lifting is ours.`:`Thank you${first()?", "+esc(first()):""}. One thing: this preview couldn't reach our inbox, so please copy your answers and send them to your Apex point of contact. They're saved in this browser too.`}</p>
+ ${ok?`<p class="c">Welcome to Apex. Let's build something worth bragging about.</p>`:`<div class="nav"><button class="btn" type="button" id="copy">Copy my answers</button><span class="c" id="copyMsg" style="font-size:1.2em"></span></div>`}
+ </div>
+ <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
+ ${[["01","Your team reads every answer","Strategist, media buyer and creative lead go through your file before anyone books a meeting."],["02","Access, sorted","We send a step-by-step guide for each platform you ticked. No passwords over WhatsApp, please."],["03","Kick-off call","We walk you through what we found and the plan for your first 30 days."]].map(x=>`<div style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px"><span class="num" style="color:var(--blue);font-size:13px">${x[0]}</span><b style="font-size:19px;font-weight:600;letter-spacing:-.02em">${x[1]}</b><span style="color:var(--slate);font-size:15.5px">${x[2]}</span></div>`).join("")}
+ </div>
+ <div class="nav" style="position:static;background:none;margin-left:0;margin-right:0;padding:0"><button class="skip" type="button" data-go="${REVIEW}">Look over my answers</button></div>
+ </div>`;
+}
+
+/* ---------- render & behaviour ---------- */
+function render(){
+ const s=STEPS[st.i];
+ document.body.dataset.view=s.kind==="intro"?"intro":s.kind;
+ if(s.kind==="intro"){$("cover").innerHTML=rCover();window.scrollTo(0,0);return}
+ $("stage").innerHTML=s.kind==="chapter"?rChapter(s.s):s.kind==="q"?rQ(s.qi):s.kind==="review"?rReview():rDone();
+ rail();file();
+ if(s.kind==="q")bindQ(Q[s.qi]);
+ const f=$("stage").querySelector("#f,[data-li='0'],.opt");if(f&&matchMedia("(min-width:861px)").matches){f.focus({preventScroll:true});if(f.setSelectionRange&&f.type!=="range"&&f.value){try{f.setSelectionRange(f.value.length,f.value.length)}catch(e){}}}
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function setReact(q){const r=react(q),el=$("react");if(!el)return;const[t,bad]=Array.isArray(r)?r:[r||"",0];if(el.textContent!==t){el.textContent=t;el.className="react pop"+(bad?" bad":"")}}
+function changed(q){setReact(q);file();rail();clearTimeout(changed.t);changed.t=setTimeout(save,400)}
+
+function bindQ(q){
+ const S=$("stage"),f=$("f");
+ if(q.t==="single"||q.t==="multi"){
+  S.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(q,b.dataset.opt));
+  const o=$("other");if(o)o.oninput=()=>{st.o[q.k]=o.value;changed(q)};
+ }else if(q.t==="list"){
+  S.querySelectorAll("[data-li]").forEach(inp=>inp.oninput=()=>{const arr=Array.isArray(st.a[q.k])?st.a[q.k].slice():[];arr[+inp.dataset.li]=inp.value;st.a[q.k]=arr;changed(q)});
+ }else if(q.t==="money"){
+  const upd=()=>{const n=amt(f.value);f.value=n?n.toLocaleString("en-IN"):"";st.a[q.k]=n?$("cur").value.trim()+n.toLocaleString("en-IN"):"";changed(q)};
+  f.oninput=upd;$("cur").onchange=upd;
+ }else if(q.t==="pct"){
+  f.oninput=()=>{st.a[q.k]=f.value+"%";f.style.setProperty("--p",f.value/90*100+"%");$("po").textContent=f.value+"%";$("ns").setAttribute("aria-pressed","false");changed(q)};
+  $("ns").onclick=()=>{const on=st.a[q.k]!=="Not sure";st.a[q.k]=on?"Not sure":f.value+"%";$("ns").setAttribute("aria-pressed",on);$("po").textContent=on?"?":f.value+"%";changed(q)};
+ }else{
+  f.oninput=()=>{if(q.t==="gst"){const p=f.selectionStart;f.value=f.value.toUpperCase().replace(/\s/g,"");f.setSelectionRange(p,p)}st.a[q.k]=f.value;changed(q)};
+ }
+ S.querySelectorAll("[data-chip]").forEach(c=>c.onclick=()=>{
+  const t=c.dataset.chip,el=$("f");
+  if(q.add){const list=(el.value||"").split(",").map(x=>x.trim()).filter(Boolean);if(!list.includes(t))list.push(t);el.value=list.join(", ")}else el.value=t;
+  st.a[q.k]=el.value;changed(q);el.focus();
+ });
+ const na=S.querySelector("[data-na]");if(na)na.onclick=()=>{f.value="Not applicable";st.a[q.k]="Not applicable";changed(q)};
+ setReact(q);
+}
+function pick(q,o){
+ if(q.t==="single")st.a[q.k]=o;else{const arr=Array.isArray(st.a[q.k])?st.a[q.k].slice():[];const i=arr.indexOf(o);i<0?arr.push(o):arr.splice(i,1);st.a[q.k]=arr}
+ $("stage").querySelectorAll(".opt").forEach(b=>{const x=b.dataset.opt;b.setAttribute("aria-pressed",String(q.t==="single"?st.a[q.k]===x:st.a[q.k].includes(x)))});
+ const oth=$("other"),show=q.t==="single"?st.a[q.k]==="__other":st.a[q.k].includes("__other");
+ if(oth){oth.style.display=show?"":"none";if(show)oth.focus()}
+ changed(q);
+ if(q.t==="single"&&o!=="__other"){clearTimeout(pick.t);pick.t=setTimeout(next,600)}
+}
+function go(i){st.i=Math.max(0,Math.min(STEPS.length-1,i));if(STEPS[st.i].kind!=="done")save();$("file").classList.remove("show");render()}
+function next(skip){
+ const s=STEPS[st.i];
+ if(s.kind==="q"&&skip!==true){
+  const q=Q[s.qi],r=react(q);
+  if(q.req&&!filled(q)){const el=$("react");el.textContent=["This one's required. We'll wait.","Required, sorry. It's a good question though.","Can't skip this one. We tried."][Math.floor(Math.random()*3)];el.className="react pop bad";return}
+  if(Array.isArray(r)&&r[1]&&!next.warned){next.warned=1;setReact(q);return}
+ }
+ next.warned=0;
+ if(toReview){toReview=false;go(REVIEW);return}
+ go(st.i+1);
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,a");if(!t)return;
+ const d=t.dataset;
+ if(d.next)next();
+ else if(d.skip)next(true);
+ else if(d.prev){toReview=false;go(st.i-1)}
+ else if(d.go)go(+d.go);
+ else if(d.reset){st.a={};st.o={};st.sent=false;st.last=0;save();go(0)}
+ else if(d.edit){toReview=true;go(STEPS.findIndex(x=>x.kind==="q"&&x.qi===+d.edit))}
+ else if(d.ch){toReview=false;const c=+d.ch;go(c===9?REVIEW:STEPS.findIndex(x=>x.kind==="chapter"&&x.s===c))}
+ else if(t.id==="send")send(t);
+ else if(t.id==="copy")copy();
+ else if(t.id==="home"){e.preventDefault();st.last=st.i;go(0)}
+ else if(t.id==="fbtn")$("file").classList.toggle("show");
+ else if(t.id==="fx")$("file").classList.remove("show");
+});
+document.addEventListener("keydown",e=>{
+ const s=STEPS[st.i],tag=(e.target.tagName||"").toLowerCase();
+ if(e.key==="Escape"){$("file").classList.remove("show");return}
+ if(e.key==="Enter"){
+  if(tag==="button"||tag==="select")return;
+  if(s.kind==="intro"){e.preventDefault();$("cover").querySelector("[data-go]").click();return}
+  if(s.kind==="chapter"){e.preventDefault();next();return}
+  if(s.kind!=="q")return;
+  if(tag==="textarea"&&!(e.metaKey||e.ctrlKey))return;
+  e.preventDefault();next();return;
+ }
+ if(s.kind==="q"&&tag!=="input"&&tag!=="textarea"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[a-j]$/i.test(e.key)){
+  const q=Q[s.qi];if(q.t!=="single"&&q.t!=="multi")return;
+  const all=q.opts.concat(q.other?["__other"]:[]),i=e.key.toUpperCase().charCodeAt(0)-65;
+  if(all[i]!==undefined){e.preventDefault();pick(q,all[i])}
+ }
+});
+
+/* send straight into the existing Google Form, so answers land in the same response sheet */
+async function send(btn){
+ btn.disabled=true;btn.innerHTML="Sending…";
+ const body=new URLSearchParams();
+ Q.forEach(q=>{
+  const v=val(q),e="entry."+q.id;
+  const put=x=>{if(x==="__other"){body.append(e,"__other_option__");body.append(e+".other_option_response",st.o[q.k]||"")}else body.append(e,x)};
+  if(q.t==="multi")(Array.isArray(v)?v:[]).forEach(put);
+  else if(q.t==="single"){if(v)put(v)}
+  else{const t=answerText(q);if(t.trim())body.append(e,t)}
+ });
+ body.append("pageHistory","0,1,2,3,4,5,6,7,8");
+ /* copy 1: Google Form (responses tab + linked Google Sheet) */
+ let gOk=true;
+ try{await fetch(FORM,{method:"POST",mode:"no-cors",body})}catch(err){gOk=false}
+ /* copy 2: Netlify Forms backup (Netlify dashboard > Forms, with email alerts) */
+ let nOk=false;
+ try{
+  const nb=new URLSearchParams();
+  nb.append("form-name","apex-onboarding");
+  nb.append("subject","New onboarding brief: "+(brand()||"(no brand name)"));
+  nb.append("brand_name",brand()||"");
+  nb.append("contact_email",String(st.a.email||""));
+  Q.forEach(q=>nb.append(q.k,answerText(q)));
+  nb.append("full_brief",briefText());
+  const r=await fetch(location.pathname,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:nb.toString()});
+  nOk=r.ok;
+ }catch(err){nOk=false}
+ const ok=gOk||nOk;
+ st.ok=ok;st.sent=ok;save();
+ go(STEPS.length-1);
+ if(ok)confetti();
+}
+function briefText(){
+ return["APEX ONBOARDING BRIEF · "+(brand()||"")].concat(CH.map((c,ci)=>"\n== "+c.n.toUpperCase()+" ==\n"+Q.filter(q=>q.s===ci).map(q=>fill(q.q)+"\n→ "+(answerText(q)||"–")).join("\n\n"))).join("\n");
+}
+function copy(){
+ const txt=briefText();
+ const m=$("copyMsg");
+ navigator.clipboard.writeText(txt).then(()=>m.textContent="Copied. Paste it into an email or WhatsApp to your Apex contact.",()=>m.textContent="Copying was blocked here. Use “Look over my answers” and screenshot instead.");
+}
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const c=$("fxc"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#255DC8","#8FB0FF","#C6FF3D","#0B0D12"];
+ const ps=Array.from({length:150},()=>({x:W/2,y:H*.3,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,r:Math.random()*7+4,c:cols[Math.floor(Math.random()*4)],a:Math.random()*6}));
+ let n=0;(function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++n<170)requestAnimationFrame(tick);else x.clearRect(0,0,W,H)})();
+}
+
+render();
+}
+</script>
+</body>
+</html>

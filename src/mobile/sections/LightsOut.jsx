@@ -34,6 +34,9 @@ export default function LightsOut({ v }) {
             <a href="https://www.linkedin.com/company/apex-consulting-com/" target="_blank" rel="noopener">
               LinkedIn
             </a>
+            <a href="/onboarding/">
+              Client onboarding
+            </a>
             <a href="#privacy">
               Privacy
             </a>

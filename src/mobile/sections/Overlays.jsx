@@ -50,6 +50,12 @@ export default function Overlays({ v }) {
                       </a>
                     </li>
                 ))}
+                <li>
+                  <a href="/onboarding/" onClick={v.closeRooms}>
+                    <span className="num">→</span>
+                    <span>Client onboarding</span>
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
