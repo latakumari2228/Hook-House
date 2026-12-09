@@ -301,6 +301,8 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 {
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfcJTBXyLqFZfkfXG9ZwysYeSUvAkw0DXtrbYDYRuDKoXrJQw/formResponse";
 const KEY="apex-onboard-v2";
+/* Paste your Google Sheet web app link between the quotes (from Apps Script > Deploy). */
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxjwmhuhTl_eWjwDKnPTXVKfgnAWz4iMZY6fZy4douggFpG9P0x28FsPIijuQ54tLM7lw/exec";
 
 const CH=[
  {n:"The company",t:"First, the paperwork.",s:"Who you are, how to reach you, and who signs off.",c:"The boring bit. It's short. We timed it."},
@@ -692,10 +694,19 @@ async function send(btn){
   nb.append("contact_email",String(st.a.email||""));
   Q.forEach(q=>nb.append(q.k,answerText(q)));
   nb.append("full_brief",briefText());
-  const r=await fetch(location.pathname,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:nb.toString()});
+  const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:nb.toString()});
   nOk=r.ok;
  }catch(err){nOk=false}
- const ok=gOk||nOk;
+ /* copy 3: straight into your Google Sheet (Apps Script web app) */
+ let sOk=false;
+ if(SHEET_URL){
+  try{
+   const answers=(Q.map(q=>[q.q.replace(/\{brand\}/g,"the brand").replace(/,? ?\{first\}/g,""),answerText(q)]));
+   await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({answers})});
+   sOk=true;
+  }catch(err){sOk=false}
+ }
+ const ok=gOk||nOk||sOk;
  st.ok=ok;st.sent=ok;save();
  go(STEPS.length-1);
  if(ok)confetti();
