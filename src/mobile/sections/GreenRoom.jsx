@@ -128,7 +128,7 @@ export default function GreenRoom({ v }) {
           <div className="post cs-post" style={{ width: v.splitPct }}>
             <div className="cs-stage">
               <img className="cs-blur" src="/images/reels/05-video-2889.jpg" alt="" aria-hidden="true" />
-              <video className="cs-reel" src="/videos/reels/05-video-2889.mp4" poster="/images/reels/05-video-2889.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Wabi Sabi creator reel" />
+              <video className="cs-reel" src="/videos/reels/05-video-2889.mp4" poster="/images/reels/05-video-2889.jpg" muted loop playsInline preload="none" aria-label="Wabi Sabi creator reel" />
               <span className="cs-tag">Creator's post</span>
             </div>
           </div>

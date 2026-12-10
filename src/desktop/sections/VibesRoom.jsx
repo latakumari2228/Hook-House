@@ -15,7 +15,7 @@ function VibeBrand({ i }) {
 
 export default function VibesRoom({ v }) {
   return (
-    <section id="room-vibes" data-room="vibes">
+    <section id="room-vibes" data-room="vibes" className={`${v.c.vibes} vibes ${v.vibesCls}`}>
       <div className="bg collage" aria-hidden="true">
         <span className="chip-c" style={{ left: "4%", top: "8%", background: "#ffd6cc", transform: "rotate(-8deg)" }}>
           trend?
@@ -29,11 +29,11 @@ export default function VibesRoom({ v }) {
           viral pls
         </span>
         {' '}
-        <span className="chip-c" style={{ left: "8%", bottom: "10%", background: "#fff1b0", transform: "rotate(5deg)" }}>
+        <span className="chip-c" style={{ left: "8%", bottom: "3%", background: "#fff1b0", transform: "rotate(5deg)" }}>
           founder cameo
         </span>
         {' '}
-        <span className="chip-c" style={{ right: "10%", bottom: "8%", background: "#ffd6cc", transform: "rotate(-6deg)" }}>
+        <span className="chip-c" style={{ right: "10%", bottom: "3%", background: "#ffd6cc", transform: "rotate(-6deg)" }}>
           2M followers!!
         </span>
       </div>

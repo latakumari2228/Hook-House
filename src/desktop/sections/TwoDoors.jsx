@@ -16,7 +16,7 @@ export default function TwoDoors({ v }) {
         <div className="doors2">
           <article className="door ugc rv">
             <div className="peek" aria-hidden="true">
-              <video className="peekv" src="/videos/reels/06-video-44569.mp4" poster="/images/reels/06-video-44569.jpg" muted loop playsInline autoPlay preload="metadata" />
+              <video className="peekv" src="/videos/reels/06-video-44569.mp4" poster="/images/reels/06-video-44569.jpg" muted loop playsInline preload="none" />
             </div>
             <div className="leaf">
               <span className="kicker">
@@ -74,7 +74,7 @@ export default function TwoDoors({ v }) {
           </article>
           <article className="door inf rv d1">
             <div className="peek" aria-hidden="true">
-              <video className="peekv" src="/videos/reels/09-video-93978.mp4" poster="/images/reels/09-video-93978.jpg" muted loop playsInline autoPlay preload="metadata" />
+              <video className="peekv" src="/videos/reels/09-video-93978.mp4" poster="/images/reels/09-video-93978.jpg" muted loop playsInline preload="none" />
             </div>
             <div className="leaf">
               <span className="kicker" style={{ color: "#FF5A36" }}>

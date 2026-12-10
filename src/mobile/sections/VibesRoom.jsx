@@ -15,7 +15,7 @@ function VibeBrand({ i }) {
 
 export default function VibesRoom({ v }) {
   return (
-    <section id="m-vibes" data-room="vibes" style={{ position: "relative" }}>
+    <section id="m-vibes" data-room="vibes" className={`${v.c.vibes} vibes ${v.vibesCls}`} style={{ position: "relative" }}>
       <div className="bg collage" aria-hidden="true">
         <span className="chip-c" style={{ left: "4%", top: "12px", background: "#ffd6cc", transform: "rotate(-8deg)" }}>
           moodboard v7

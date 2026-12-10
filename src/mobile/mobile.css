@@ -846,4 +846,9 @@ a{color:#255DC8}a:hover{color:#1b4697}
 .stk-wrap .stk{position:relative;left:auto;right:auto;top:auto;display:inline-block;margin:0 0 10px 2px;align-self:flex-start;white-space:nowrap}
 .stk-wrap .stk-pop{align-self:flex-end;margin:4px 2px 6px 0}
 /* Vibes room: leave room for the two paper notes above the heading */
-#m-vibes > .pad{padding-top:56px}
+#m-vibes > .pad{padding-top:24px}
+
+/* ---- "Brands say" cards: swipe slider (one and a bit cards visible, snaps into place) ---- */
+#m-vibes .cards{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:4px 20px 10px;scroll-padding:0 20px}
+#m-vibes .cards::-webkit-scrollbar{display:none}
+#m-vibes .cards > .flip{flex:0 0 78%;max-width:320px;height:210px;scroll-snap-align:start}

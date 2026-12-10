@@ -3,7 +3,7 @@
 export default function startVideos() {
   document.querySelectorAll('video.peekv').forEach((v) => {
     if (!v.muted) v.muted = true;
-    if (v.paused && !v.dataset.tried) {
+    if (v.paused && !v.dataset.tried && v.dataset.onscreen !== '0') {
       v.dataset.tried = '1';
       v.play().catch(() => {});
     }
