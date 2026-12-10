@@ -852,3 +852,33 @@ a{color:#255DC8}a:hover{color:#1b4697}
 #m-vibes .cards{display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:4px 20px 10px;scroll-padding:0 20px}
 #m-vibes .cards::-webkit-scrollbar{display:none}
 #m-vibes .cards > .flip{flex:0 0 78%;max-width:320px;height:210px;scroll-snap-align:start}
+
+/* ===== Mobile-first spacing pass ===== */
+/* Headings scale with the screen; more breathing room between heading and intro text */
+.h2{font-size:clamp(28px,8.8vw,38px);line-height:1.08}
+.h2 + .sub,.sub{margin-top:18px}
+.room{padding:clamp(48px,13vw,72px) 0}
+
+/* Two doors: text sits neatly inside the door's inner panel instead of on its lines */
+.door{min-height:312px}
+.doorface{padding:92px 60px 30px 32px;gap:8px}
+.doorface .p1{top:20px;height:52px}
+.doorface .p2{top:84px;bottom:16px}
+.doorface .dt{font-size:clamp(22px,6.6vw,28px)}
+.doorface .dl{font-size:clamp(15px,4.4vw,18px)}
+.doorface .kn{top:auto;bottom:calc(50% - 46px)}
+.doorstack{gap:18px;margin-top:26px}
+
+/* ===== Whole-page phone polish ===== */
+/* Receipt: keep each number on one line (no "₹" / "45" / "Cr+" splitting) */
+.rl .v{white-space:nowrap;max-width:none}
+/* "Us vs. the alternatives": the RIGGED stamp sits above the table instead of on the first row */
+.cmpwrap{margin-top:40px}
+.rigged{top:-34px;right:0;font-size:11px;padding:5px 8px}
+/* 4 steps: space between the last step and the closing line */
+#m-blueprint .kick{margin-top:28px}
+/* Footer links: wrap naturally, no squashed "Client onboarding" */
+.flinks{display:flex;flex-wrap:wrap;gap:0 22px}
+.flinks a{white-space:nowrap}
+/* Comfortable tap size for the little toggles */
+#m-lightsout a:empty{min-height:44px}

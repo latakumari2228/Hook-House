@@ -28,7 +28,7 @@ export default function Receipt({ v }) {
                   Spent on ads in 7 years
                 </span>
                 <span className="v">
-                  ₹<span className="sc-interp">{v.n75}</span>{" Cr+"}
+                  <span className="amt" style={{ whiteSpace: "nowrap" }}>₹<span className="sc-interp">{v.n75}</span>{" Cr+"}</span>
                   {v.stamped && (
                     <>
                       <span className="stamp thunk">

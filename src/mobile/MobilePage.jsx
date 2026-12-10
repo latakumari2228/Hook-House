@@ -107,7 +107,8 @@ export default class MobilePage extends Component {
     var steps = 0;
     var st = document.querySelectorAll('[data-step]');
     for (var j = 0; j < st.length; j++) { if (st[j].getBoundingClientRect().top < vh * 0.72) steps++; }
-    var vsl = document.getElementById('m-vsl');
+    // The bottom booking bar appears once the hero's own booking button has scrolled away (never two at once).
+    var vsl = document.querySelector('#m-frontdoor .cta-under') || document.getElementById('m-vsl');
     var pastVsl = vsl ? vsl.getBoundingClientRect().bottom < 0 : false;
     var bell = document.getElementById('m-doorbell');
     var bellVisible = false;
