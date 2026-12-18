@@ -118,7 +118,7 @@ export const HH_REELS = [
     "format": "Model showcase",
     "cat": "Jewellery",
     "video": "/videos/reels/01-aureva-jewels-3.mp4",
-    "poster": "/images/reels/01-aureva-jewels-3.jpg"
+    "poster": "/images/reels/01-aureva-jewels-3.webp"
   },
   {
     "file": "02-versaga-9",
@@ -126,7 +126,7 @@ export const HH_REELS = [
     "format": "Skit",
     "cat": "Fragrance",
     "video": "/videos/reels/02-versaga-9.mp4",
-    "poster": "/images/reels/02-versaga-9.jpg"
+    "poster": "/images/reels/02-versaga-9.webp"
   },
   {
     "file": "03-white-chalk-1",
@@ -134,7 +134,7 @@ export const HH_REELS = [
     "format": "Lookbook",
     "cat": "Fashion",
     "video": "/videos/reels/03-white-chalk-1.mp4",
-    "poster": "/images/reels/03-white-chalk-1.jpg"
+    "poster": "/images/reels/03-white-chalk-1.webp"
   },
   {
     "file": "04-g-6",
@@ -142,7 +142,7 @@ export const HH_REELS = [
     "format": "Outfit styling",
     "cat": "Fashion",
     "video": "/videos/reels/04-g-6.mp4",
-    "poster": "/images/reels/04-g-6.jpg"
+    "poster": "/images/reels/04-g-6.webp"
   },
   {
     "file": "05-video-2889",
@@ -150,7 +150,7 @@ export const HH_REELS = [
     "format": "Lookbook",
     "cat": "Fashion",
     "video": "/videos/reels/05-video-2889.mp4",
-    "poster": "/images/reels/05-video-2889.jpg"
+    "poster": "/images/reels/05-video-2889.webp"
   },
   {
     "file": "06-video-44569",
@@ -158,7 +158,7 @@ export const HH_REELS = [
     "format": "Unboxing",
     "cat": "Fashion",
     "video": "/videos/reels/06-video-44569.mp4",
-    "poster": "/images/reels/06-video-44569.jpg"
+    "poster": "/images/reels/06-video-44569.webp"
   },
   {
     "file": "07-video-70091",
@@ -166,7 +166,7 @@ export const HH_REELS = [
     "format": "Lookbook",
     "cat": "Fashion",
     "video": "/videos/reels/07-video-70091.mp4",
-    "poster": "/images/reels/07-video-70091.jpg"
+    "poster": "/images/reels/07-video-70091.webp"
   },
   {
     "file": "08-video-94867",
@@ -174,7 +174,7 @@ export const HH_REELS = [
     "format": "Product demo",
     "cat": "Home",
     "video": "/videos/reels/08-video-94867.mp4",
-    "poster": "/images/reels/08-video-94867.jpg"
+    "poster": "/images/reels/08-video-94867.webp"
   },
   {
     "file": "09-video-93978",
@@ -182,7 +182,7 @@ export const HH_REELS = [
     "format": "Street interview",
     "cat": "D2C",
     "video": "/videos/reels/09-video-93978.mp4",
-    "poster": "/images/reels/09-video-93978.jpg"
+    "poster": "/images/reels/09-video-93978.webp"
   },
   {
     "file": "10-video-55256",
@@ -190,7 +190,7 @@ export const HH_REELS = [
     "format": "UGC",
     "cat": "Lifestyle",
     "video": "/videos/reels/10-video-55256.mp4",
-    "poster": "/images/reels/10-video-55256.jpg"
+    "poster": "/images/reels/10-video-55256.webp"
   }
 ];
 export const HH_CATS = ["All", "Jewellery", "Fragrance", "Fashion", "Home", "D2C", "Lifestyle"];

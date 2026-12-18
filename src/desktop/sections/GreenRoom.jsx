@@ -34,7 +34,7 @@ export default function GreenRoom({ v }) {
                 <span className="inner" style={{ display: "block" }}>
                   <span className="f">
                     <span className="photo" style={cr0(crIdx).photo ? { position: "relative", overflow: "hidden" } : undefined}>
-                      {cr0(crIdx).photo ? <img src={cr0(crIdx).photo} alt={cr0(crIdx).name || `Creator ${crIdx + 1}`} loading="lazy" style={photoFill} /> : <span className="ph">[Photo]</span>}
+                      {cr0(crIdx).photo ? <img src={cr0(crIdx).photo} alt={cr0(crIdx).name || `Creator ${crIdx + 1}`} loading="lazy" decoding="async" style={photoFill} /> : <span className="ph">[Photo]</span>}
                     </span>
                     {' '}
                     <span className="meta">
@@ -95,7 +95,7 @@ export default function GreenRoom({ v }) {
           <div>
             <div className="split" data-cur="Drag">
               <div className="res cs-res">
-                <img className="cs-dash" src="/images/results/wabi-sabi-oct-2026.webp" alt="Wabi Sabi Shopify dashboard for October 2026: total sales ₹3,59,00,038, up 166% on September" loading="lazy" />
+                <img className="cs-dash" src="/images/results/wabi-sabi-oct-2026.webp" alt="Wabi Sabi Shopify dashboard for October 2026: total sales ₹3,59,00,038, up 166% on September" loading="lazy" decoding="async" />
                 <p className="cs-badge">
                   <span>Wabi Sabi · Oct 2026</span>
                   <strong>₹3.59 Cr sales</strong>
@@ -104,8 +104,8 @@ export default function GreenRoom({ v }) {
               </div>
               <div className="post cs-post" style={{ width: v.splitPct }}>
                 <div className="cs-stage">
-                  <img className="cs-blur" src="/images/reels/05-video-2889.jpg" alt="" aria-hidden="true" />
-                  <video className="cs-reel" src="/videos/reels/05-video-2889.mp4" poster="/images/reels/05-video-2889.jpg" muted loop playsInline preload="none" aria-label="Wabi Sabi creator reel" />
+                  <img className="cs-blur" src="/images/reels/05-video-2889.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  <video className="cs-reel" src="/videos/reels/05-video-2889.mp4" poster="/images/reels/05-video-2889.webp" muted loop playsInline preload="none" aria-label="Wabi Sabi creator reel" />
                   <span className="cs-tag">Creator's post</span>
                 </div>
               </div>

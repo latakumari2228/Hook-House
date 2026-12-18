@@ -31,7 +31,7 @@ export default function ScreeningRoom({ v }) {
                   <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7 4.5v15l13-7.5z" fill="#F5F3EE" opacity=".8" />
                   </svg>
-                  <img className="rposter" src={r.poster} alt="" loading="lazy" />
+                  <img className="rposter" src={r.poster} alt="" loading="lazy" decoding="async" />
                   {r.video && <video className="rvid" src={r.video} poster={r.poster} aria-hidden="true" {...q.videoProps(rIdx)} />}
                 </span>
                 {' '}

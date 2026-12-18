@@ -8,7 +8,7 @@ function VibeBrand({ i }) {
   if (!b) return null;
   return (
     <span className="vbrand">
-      {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span className="vbrand-name">{b.name}</span>}
+      {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" decoding="async" /> : <span className="vbrand-name">{b.name}</span>}
     </span>
   );
 }

@@ -21,14 +21,14 @@ export default function GuestList({ v }) {
         <div className="lrow">
           {v.logos.map((l, lIdx) => (
               <div key={lIdx} className="logo">
-                <img src={l.src} alt={l.name} loading="lazy" />
+                <img src={l.src} alt={l.name} loading="lazy" decoding="async" />
               </div>
           ))}
         </div>
         <div className="lrow rev">
           {v.logos.map((l, lIdx) => (
               <div key={lIdx} className="logo">
-                <img src={l.src} alt={l.name} loading="lazy" />
+                <img src={l.src} alt={l.name} loading="lazy" decoding="async" />
               </div>
           ))}
         </div>

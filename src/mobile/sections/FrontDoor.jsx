@@ -146,6 +146,7 @@ export default function FrontDoor({ v }) {
             <video
               ref={vslRef}
               src={VSL_VIDEO}
+              poster="/images/vsl-poster.webp"
               autoPlay
               muted
               loop

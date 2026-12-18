@@ -23,7 +23,7 @@ export default function LightsOut({ v }) {
               </p>
               <p style={{ marginTop: "8px" }}>
                 <a href="https://apex-consulting.co/">
-                  <img className="apexlogo" src="/images/logo/apex-logo-white.svg" alt="Apex Consulting" />
+                  <img className="apexlogo" src="/images/logo/apex-logo-white.svg" alt="Apex Consulting" loading="lazy" decoding="async" />
                 </a>
               </p>
             </div>
