@@ -854,4 +854,4 @@ table.cmp{width:100%;border-collapse:collapse;min-width:760px;font-size:17px}
 .flip:has(.bimg),.flip:has(.bimg) .inner{min-height:400px}
 .flip .b:has(.bimg){justify-content:flex-start}
 .flip .b:has(.bimg) p{margin-top:auto}
-.flip .b .bimg{display:block;width:100%;height:auto;aspect-ratio:1080/832;object-fit:cover;object-position:top center;border-radius:12px;margin:18px 0;background:#EEF3F8}
+.flip .b .bimg{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;margin:18px 0;background:#EEF3F8}

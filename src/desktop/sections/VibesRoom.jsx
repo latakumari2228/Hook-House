@@ -15,8 +15,9 @@ function VibeBrand({ i }) {
 
 // Meta Ads screenshots shown on the "What the data says" side, one per card.
 const ADS_IMGS = [1, 2, 3, 4].map((n) => "/images/results/meta-ads-" + n + ".webp");
+const ADS_DIMS = [[864, 550], [848, 549], [859, 559], [849, 571]];
 function AdsImg({ i }) {
-  return <img className="bimg" src={ADS_IMGS[i]} alt="Meta Ads Manager campaign results" width="1080" height="832" loading="lazy" decoding="async" />;
+  return <img className="bimg" src={ADS_IMGS[i]} alt="Meta Ads Manager campaign results" width={ADS_DIMS[i][0]} height={ADS_DIMS[i][1]} loading="lazy" decoding="async" />;
 }
 
 export default function VibesRoom({ v }) {
