@@ -13,6 +13,9 @@ function VibeBrand({ i }) {
   );
 }
 
+// Meta Ads screenshots shown on the "Data says" side, one per card.
+const ADS_IMGS = [1, 2, 3, 4].map((n) => "/images/results/meta-ads-" + n + ".webp");
+
 export default function VibesRoom({ v }) {
   return (
     <section id="m-vibes" data-room="vibes" className={`${v.c.vibes} vibes ${v.vibesCls}`} style={{ position: "relative" }}>
@@ -74,6 +77,7 @@ export default function VibesRoom({ v }) {
                         ↻ Tap
                       </span>
                     </span>
+                    <img className="bimg" src={ADS_IMGS[cdIdx]} alt="Meta Ads Manager campaign results" width="1080" height="832" loading="lazy" decoding="async" />
                     <span className="a">
                       <span className="sc-interp">{cd.back}</span>
                       {cd.hasPh && (

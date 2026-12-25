@@ -13,6 +13,12 @@ function VibeBrand({ i }) {
   );
 }
 
+// Meta Ads screenshots shown on the "What the data says" side, one per card.
+const ADS_IMGS = [1, 2, 3, 4].map((n) => "/images/results/meta-ads-" + n + ".webp");
+function AdsImg({ i }) {
+  return <img className="bimg" src={ADS_IMGS[i]} alt="Meta Ads Manager campaign results" width="1080" height="832" loading="lazy" decoding="async" />;
+}
+
 export default function VibesRoom({ v }) {
   return (
     <section id="room-vibes" data-room="vibes" className={`${v.c.vibes} vibes ${v.vibesCls}`}>
@@ -73,6 +79,7 @@ export default function VibesRoom({ v }) {
                 <span className="tag">
                   What the data says
                 </span>
+                <AdsImg i={0} />
                 <p>
                   The trend died on Tuesday. We have the data on exactly when.
                 </p>
@@ -94,6 +101,7 @@ export default function VibesRoom({ v }) {
                 <span className="tag">
                   What the data says
                 </span>
+                <AdsImg i={1} />
                 <p>
                   We've tested that across 8 brands. We'll show you the numbers, gently.
                 </p>
@@ -115,6 +123,7 @@ export default function VibesRoom({ v }) {
                 <span className="tag">
                   What the data says
                 </span>
+                <AdsImg i={2} />
                 <p>
                   11 sales. We could've told you before you paid. We have a spreadsheet for this.
                 </p>
@@ -136,6 +145,7 @@ export default function VibesRoom({ v }) {
                 <span className="tag">
                   What the data says
                 </span>
+                <AdsImg i={3} />
                 <p>
                   Viral is a vibe. ROAS is a number. We do numbers, and the vibe comes free.
                 </p>

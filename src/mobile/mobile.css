@@ -883,10 +883,8 @@ a{color:#255DC8}a:hover{color:#1b4697}
 /* Comfortable tap size for the little toggles */
 #m-lightsout a:empty{min-height:44px}
 
-/* Meta Ads results row (Green Room) */
-.ads-res{margin-top:28px}
-.ads-res-grid{margin:12px -20px 0;padding:0 20px 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ads-res-grid::-webkit-scrollbar{display:none}
-.ads-res-card{position:relative;flex:0 0 86%;scroll-snap-align:center;display:block;border-radius:18px;overflow:hidden;background:#EEF3F8;border:1px solid #3a2a25}
-.ads-res-card img{display:block;width:100%;height:auto;aspect-ratio:1080/832;object-fit:cover}
-.ads-res-badge{position:absolute;left:8px;right:8px;bottom:8px;margin:0;padding:7px 10px;border-radius:12px;background:rgba(14,14,16,.88);color:#F5F3EE;font-size:11px;font-weight:700;line-height:1.35;text-align:center}
+/* Meta Ads screenshot on the "Data says" side of each Vibes card */
+#m-vibes .cards > .flip{height:330px}
+.flip .b:has(.bimg){justify-content:flex-start}
+.flip .b:has(.bimg) .a{margin-top:auto}
+.flip .b .bimg{display:block;width:100%;height:auto;aspect-ratio:1080/832;object-fit:cover;object-position:top center;border-radius:12px;margin:10px 0;background:#EEF3F8}

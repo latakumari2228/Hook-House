@@ -2,13 +2,6 @@
 // Same markup as your Hook House design. `v` holds the live values from MobilePage.jsx.
 import { CREATORS } from '../../data';
 
-const ADS_RESULTS = [
-  { src: "/images/results/meta-ads-1.webp", cap: "₹5.15L spent · ₹26.2L revenue · 5.09 ROAS", alt: "Meta Ads Manager campaign results: ₹5,15,315 spent, ₹26,20,667 purchase conversion value, 5.09 average purchase ROAS" },
-  { src: "/images/results/meta-ads-2.webp", cap: "₹8.42L spent · 4.19 avg ROAS", alt: "Meta Ads Manager campaign results: ₹8,41,925 spent across catalogue and prospecting campaigns, 4.19 average purchase ROAS" },
-  { src: "/images/results/meta-ads-3.webp", cap: "₹15.9L spent · ₹67.6L revenue · 4.25 ROAS", alt: "Meta Ads Manager campaign results: ₹15,90,531 spent, ₹67,61,228 purchase conversion value, 4.25 average purchase ROAS" },
-  { src: "/images/results/meta-ads-4.webp", cap: "₹5.92L spent · 7.01 avg ROAS", alt: "Meta Ads Manager campaign results: ₹5,92,236 spent across prospecting and retargeting campaigns, 7.01 average purchase ROAS" },
-];
-
 // Card details come from CREATORS in data.js. An empty value shows its [placeholder].
 const cr0 = (i) => CREATORS[i] || {};
 // Brands a creator worked with; the "Worked with" line only shows when there is at least one.
@@ -145,19 +138,6 @@ export default function GreenRoom({ v }) {
         </label>
         {' '}
         <input id="m-split" className="split-range" type="range" min="0" max="100" value={v.split} onInput={v.onSplit} onChange={v.onSplit} />
-        <div className="ads-res rv">
-          <p className="eyebrow" style={{ color: "#FF5A36" }}>
-            Meta Ads results
-          </p>
-          <div className="ads-res-grid">
-            {ADS_RESULTS.map((r) => (
-              <a key={r.src} className="ads-res-card" href={r.src} target="_blank" rel="noopener noreferrer" aria-label={"Open full size: " + r.cap}>
-                <img src={r.src} alt={r.alt} width="1080" height="832" loading="lazy" decoding="async" />
-                <p className="ads-res-badge">{r.cap}</p>
-              </a>
-            ))}
-          </div>
-        </div>
         <p className="line rv">
           We've never picked a creator because they were "trending". We pick them because the numbers say your buyer will believe them. It's less exciting and much more profitable.
         </p>
