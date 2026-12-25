@@ -25,7 +25,7 @@ export default class DesktopPage extends Component {
     this.state = {
       anim: false, seen: {}, room: 'frontdoor', steps: 4, scrolled: false, pastVsl: false, lightsOut: false,
       vibesData: false, filter: 'All', booking: false, reel: null, faq: {}, timer: 3, n75: 45, stamped: true,
-      split: 50, toast: false, curLabel: '', cursorOn: false, vslPlaying: false, rung: false, redactOpen: false, flipC: {}
+      split: 50, toast: false, curLabel: '', cursorOn: false, vslPlaying: false, rung: false, redactOpen: false
     };
   }
 
@@ -209,9 +209,7 @@ export default class DesktopPage extends Component {
       reels.push(r);
     });
     var creators = [0, 1, 2, 3, 4].map(function (i) {
-      var on = !!s.flipC[i];
-      return { n: i + 1, cls: 'cc f' + i + (on ? ' on' : ''), pressed: on ? 'true' : 'false',
-        flip: function () { var f = Object.assign({}, self.state.flipC); f[i] = !f[i]; self.setState({ flipC: f }); } };
+      return { n: i + 1, cls: 'cc f' + i };
     });
     var faqData = [
       ['Why should I trust a content studio?', 'Usually, you shouldn’t. Most have never opened an ads manager. We’ve spent ₹45 Cr+ in one.', ''],

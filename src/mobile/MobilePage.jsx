@@ -26,7 +26,7 @@ export default class MobilePage extends Component {
       anim: false, seen: {}, room: 'frontdoor', steps: 4, scrolled: false, pastVsl: false, bellVisible: false, lightsOut: false,
       vibesData: false, cardFlip: {}, cardsTouched: false, filter: 'All', activeReel: 0, activeCard: 0, booking: false, roomsOpen: false, reel: null,
       faq: {}, timer: 3, n75: 45, stamped: true, split: 50, toast: false, vslPlaying: false, rung: false, redactOpen: false,
-      flipC: {}, strikeGuest: false, strikeReel: false, rival: 'agency', doorUgc: false, doorInf: false
+      strikeGuest: false, strikeReel: false, rival: 'agency', doorUgc: false, doorInf: false
     };
   }
 
@@ -252,9 +252,7 @@ export default class MobilePage extends Component {
     var reelDots = reels.map(function (r, i) { return { cls: 'd' + (i === s.activeReel ? ' on' : '') }; });
 
     var creators = [0, 1, 2, 3, 4].map(function (i) {
-      var on = !!s.flipC[i];
-      return { n: i + 1, cls: 'cc' + (on ? ' on' : '') + (i === s.activeCard ? ' active' : ''), pressed: on ? 'true' : 'false',
-        flip: function () { self.buzz(8); var f = Object.assign({}, self.state.flipC); f[i] = !f[i]; self.setState({ flipC: f }); } };
+      return { n: i + 1, cls: 'cc' + (i === s.activeCard ? ' active' : '') };
     });
     var deckDots = creators.map(function (cr, i) { return { cls: 'd' + (i === s.activeCard ? ' on' : '') }; });
 

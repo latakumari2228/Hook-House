@@ -31,7 +31,7 @@ export default function GreenRoom({ v }) {
       </div>
       <div className="deck" onScroll={v.onDeck} aria-label="Creator cards, swipe sideways">
         {v.creators.map((cr, crIdx) => (
-            <button key={crIdx} className={cr.cls} onClick={cr.flip} aria-pressed={cr.pressed} aria-label={`Creator card ${cr.n}: flip for stats`}>
+            <div key={crIdx} className={cr.cls}>
               <span className="inner">
                 <span className="f">
                   <span className="photo" style={cr0(crIdx).photo ? { position: "relative", overflow: "hidden" } : undefined}>
@@ -49,51 +49,9 @@ export default function GreenRoom({ v }) {
                       <span>{"\"Worked with: " + brandsOf(crIdx).join(", ") + "\""}</span>
                     )}
                   </span>
-                  {' '}
-                  <span className="fliphint" aria-hidden="true">
-                    Tap ↻
-                  </span>
-                </span>
-                {' '}
-                <span className="b">
-                  <T bold v={cr0(crIdx).name} ph="[Name / @handle]" style={{ alignSelf: "flex-start" }} />
-                  {' '}
-                  <span className="stat">
-                    <span className="row">
-                      <span>
-                        Trust
-                      </span>
-                      <T v={cr0(crIdx).trust} ph="[X]" />
-                    </span>
-                    <span className="track" />
-                  </span>
-                  {' '}
-                  <span className="stat">
-                    <span className="row">
-                      <span>
-                        Hook
-                      </span>
-                      <T v={cr0(crIdx).hook} ph="[X]" />
-                    </span>
-                    <span className="track" />
-                  </span>
-                  {' '}
-                  <span className="stat">
-                    <span className="row">
-                      <span>
-                        Conversion
-                      </span>
-                      <T v={cr0(crIdx).conversion} ph="[X]" />
-                    </span>
-                    <span className="track" />
-                  </span>
-                  {' '}
-                  {brandsOf(crIdx).length > 0 && (
-                    <span>{"Worked with: " + brandsOf(crIdx).join(", ")}</span>
-                  )}
                 </span>
               </span>
-            </button>
+            </div>
         ))}
       </div>
       <div className="pager" style={{ paddingTop: "0" }}>
