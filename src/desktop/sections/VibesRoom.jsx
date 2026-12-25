@@ -1,6 +1,6 @@
 // 4 · The Vibes Room
 // Same markup as your Hook House design. `v` holds the live values from DesktopPage.jsx.
-import { VIBE_BRANDS } from '../../data';
+import { VIBE_BRANDS, ADS_ROAS } from '../../data';
 
 // The client brand shown on each "What brands say" card (set in data.js).
 function VibeBrand({ i }) {
@@ -18,6 +18,21 @@ const ADS_IMGS = [1, 2, 3, 4].map((n) => "/images/results/meta-ads-" + n + ".web
 const ADS_DIMS = [[864, 550], [848, 549], [859, 559], [849, 571]];
 function AdsImg({ i }) {
   return <img className="bimg" src={ADS_IMGS[i]} alt="Meta Ads Manager campaign results" width={ADS_DIMS[i][0]} height={ADS_DIMS[i][1]} loading="lazy" decoding="async" />;
+}
+
+// The ROAS for that card's screenshot, big in lime, with spend/revenue under it.
+function Roas({ i }) {
+  const r = ADS_ROAS[i];
+  if (!r) return null;
+  return (
+    <div className="roas">
+      <div className="roas-top">
+        <span className="roas-v">{r.value}</span>
+        <span className="roas-l">{r.label}</span>
+      </div>
+      <span className="roas-s">{r.sub}</span>
+    </div>
+  );
 }
 
 export default function VibesRoom({ v }) {
@@ -81,9 +96,7 @@ export default function VibesRoom({ v }) {
                   What the data says
                 </span>
                 <AdsImg i={0} />
-                <p>
-                  The trend died on Tuesday. We have the data on exactly when.
-                </p>
+                <Roas i={0} />
               </div>
             </div>
           </div>
@@ -103,9 +116,7 @@ export default function VibesRoom({ v }) {
                   What the data says
                 </span>
                 <AdsImg i={1} />
-                <p>
-                  We've tested that across 8 brands. We'll show you the numbers, gently.
-                </p>
+                <Roas i={1} />
               </div>
             </div>
           </div>
@@ -125,9 +136,7 @@ export default function VibesRoom({ v }) {
                   What the data says
                 </span>
                 <AdsImg i={2} />
-                <p>
-                  11 sales. We could've told you before you paid. We have a spreadsheet for this.
-                </p>
+                <Roas i={2} />
               </div>
             </div>
           </div>
@@ -147,9 +156,7 @@ export default function VibesRoom({ v }) {
                   What the data says
                 </span>
                 <AdsImg i={3} />
-                <p>
-                  Viral is a vibe. ROAS is a number. We do numbers, and the vibe comes free.
-                </p>
+                <Roas i={3} />
               </div>
             </div>
           </div>

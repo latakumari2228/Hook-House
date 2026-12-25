@@ -853,5 +853,10 @@ table.cmp{width:100%;border-collapse:collapse;min-width:760px;font-size:17px}
 /* Meta Ads screenshot on the "What the data says" side of each Vibes card */
 .flip:has(.bimg),.flip:has(.bimg) .inner{min-height:400px}
 .flip .b:has(.bimg){justify-content:flex-start}
-.flip .b:has(.bimg) p{margin-top:auto}
-.flip .b .bimg{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;margin:18px 0;background:#EEF3F8}
+.flip .b:has(.bimg){padding:22px 16px 24px}
+.flip .b .bimg{display:block;width:100%;height:auto;object-fit:contain;border-radius:12px;margin:16px 0 0;background:#EEF3F8}
+.flip .b .roas{margin-top:auto;padding:0 6px}
+.flip .b .roas-top{display:flex;align-items:baseline;gap:10px}
+.flip .b .roas-v{font:800 56px/1 'Manrope',sans-serif;color:var(--lime);letter-spacing:-.03em}
+.flip .b .roas-l{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.flip .b .roas-s{display:block;margin-top:8px;font-size:14px;font-weight:600;color:#A9AEBD}

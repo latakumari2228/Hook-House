@@ -216,5 +216,14 @@ export const VIBE_BRANDS = [
   { name: 'Rezoni', logo: '/images/brands/05-rezoni.webp' },
 ];
 
+// ===== ROAS shown on the "What the data says" side of each Vibes card, left to right =====
+// value: the big number · label: small word next to it · sub: small grey line under it.
+export const ADS_ROAS = [
+  { value: '5.09', label: 'ROAS', sub: '₹5.15L spent · ₹26.2L revenue' },
+  { value: '4.19', label: 'Avg ROAS', sub: '₹8.42L spent' },
+  { value: '4.25', label: 'ROAS', sub: '₹15.9L spent · ₹67.6L revenue' },
+  { value: '7.01', label: 'Avg ROAS', sub: '₹5.92L spent' },
+];
+
 // Booking calendar shown in the "Book my free audit call" pop-up (same link as apex-consulting.co).
 export const CALENDLY_URL = 'https://calendly.com/apex-consulting-co/strategy-discussion?hide_event_type_details=1&hide_gdpr_banner=1';

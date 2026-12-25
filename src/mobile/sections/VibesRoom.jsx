@@ -1,6 +1,6 @@
 // 4 · The Vibes Room
 // Same markup as your Hook House design. `v` holds the live values from MobilePage.jsx.
-import { VIBE_BRANDS } from '../../data';
+import { VIBE_BRANDS, ADS_ROAS } from '../../data';
 
 // The client brand shown on each "What brands say" card (set in data.js).
 function VibeBrand({ i }) {
@@ -79,17 +79,15 @@ export default function VibesRoom({ v }) {
                       </span>
                     </span>
                     <img className="bimg" src={ADS_IMGS[cdIdx]} alt="Meta Ads Manager campaign results" width={ADS_DIMS[cdIdx][0]} height={ADS_DIMS[cdIdx][1]} loading="lazy" decoding="async" />
-                    <span className="a">
-                      <span className="sc-interp">{cd.back}</span>
-                      {cd.hasPh && (
-                        <>
-                          <span className="ph">
-                            [X]
-                          </span>
-                          <span className="sc-interp">{cd.back2}</span>
-                        </>
-                      )}
-                    </span>
+                    {ADS_ROAS[cdIdx] && (
+                      <span className="roas">
+                        <span className="roas-top">
+                          <span className="roas-v">{ADS_ROAS[cdIdx].value}</span>
+                          <span className="roas-l">{ADS_ROAS[cdIdx].label}</span>
+                        </span>
+                        <span className="roas-s">{ADS_ROAS[cdIdx].sub}</span>
+                      </span>
+                    )}
                   </span>
                 </span>
               </button>
