@@ -138,7 +138,7 @@ export const HH_REELS = [
   },
   {
     "file": "04-g-6",
-    "brand": "[Brand]",
+    "brand": "Gritstones",
     "format": "Outfit styling",
     "cat": "Fashion",
     "video": "/videos/reels/04-g-6.mp4",
@@ -162,7 +162,7 @@ export const HH_REELS = [
   },
   {
     "file": "07-video-70091",
-    "brand": "[Brand]",
+    "brand": "Musk Have",
     "format": "Lookbook",
     "cat": "Fashion",
     "video": "/videos/reels/07-video-70091.mp4",
@@ -178,7 +178,7 @@ export const HH_REELS = [
   },
   {
     "file": "09-video-93978",
-    "brand": "[Brand]",
+    "brand": "",
     "format": "Street interview",
     "cat": "D2C",
     "video": "/videos/reels/09-video-93978.mp4",
@@ -186,7 +186,7 @@ export const HH_REELS = [
   },
   {
     "file": "10-video-55256",
-    "brand": "[Brand]",
+    "brand": "",
     "format": "UGC",
     "cat": "Lifestyle",
     "video": "/videos/reels/10-video-55256.mp4",

@@ -48,9 +48,11 @@ export default function ScreeningRoom({ v }) {
                 </span>
                 {' '}
                 <span className="ov">
-                  <span>
-                    <span className="sc-interp">{r.brand}</span>{" · "}<span className="sc-interp">{r.format}</span>
-                  </span>
+                  {r.brand && (
+                    <span>
+                      <span className="sc-interp">{r.brand}</span>{" · "}<span className="sc-interp">{r.format}</span>
+                    </span>
+                  )}
                   {r.hasMetric && (
                     <>
                       <span>

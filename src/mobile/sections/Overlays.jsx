@@ -107,9 +107,11 @@ export default function Overlays({ v }) {
             <p style={{ fontWeight: "700" }}>
               {"Reel "}<span className="sc-interp">{v.reelN}</span>{" · "}<span className="sc-interp">{v.reelCat}</span>
             </p>
-            <p>
-              <span className="sc-interp">{v.reelBrand}</span>{" · "}<span className="sc-interp">{v.reelFormat}</span>
-            </p>
+            {v.reelBrand && (
+              <p>
+                <span className="sc-interp">{v.reelBrand}</span>{" · "}<span className="sc-interp">{v.reelFormat}</span>
+              </p>
+            )}
           </div>
         </>
       )}

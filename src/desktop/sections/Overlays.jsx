@@ -95,9 +95,11 @@ export default function Overlays({ v }) {
               </h2>
               <div className="player">
                 <video className="rvideo" src={v.reelVideo} controls playsInline preload="none" />
-                <span>
-                  <span className="sc-interp">{v.reelBrand}</span>{" · "}<span className="sc-interp">{v.reelFormat}</span>
-                </span>
+                {v.reelBrand && (
+                  <span>
+                    <span className="sc-interp">{v.reelBrand}</span>{" · "}<span className="sc-interp">{v.reelFormat}</span>
+                  </span>
+                )}
               </div>
             </div>
           </div>
