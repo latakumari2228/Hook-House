@@ -12,17 +12,33 @@ function toSections(blocks) {
   return out.filter((s) => s.h || s.body.length);
 }
 
+// Turn [text](href) in the copy into a link: #privacy / #terms / #refunds switch the pop-up,
+// anything else opens in a new tab.
+function withLinks(text) {
+  const parts = String(text).split(/\[([^\]]+)\]\(([^)\s]+)\)/);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    if (i % 3 === 0) return part;
+    if (i % 3 === 2) return null;
+    const href = parts[i + 1];
+    const external = !href.startsWith('#');
+    return (
+      <a key={i} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part}</a>
+    );
+  });
+}
+
 function Block({ b }) {
   if (b.t === 'ul') {
     return (
       <ul>
         {b.items.map((it, i) => (
-          <li key={i}>{it.b && <strong>{it.b} </strong>}{it.x}</li>
+          <li key={i}>{it.b && <strong>{it.b} </strong>}{withLinks(it.x)}</li>
         ))}
       </ul>
     );
   }
-  return <p>{b.x}</p>;
+  return <p>{withLinks(b.x)}</p>;
 }
 
 export default function LegalDoc({ doc }) {

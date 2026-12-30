@@ -259,7 +259,7 @@ export const PRIVACY = {
     },
     {
       "t": "p",
-      "x": "Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please email us at adityatripathi9890@gmail.com. You can find our other contact details on our contact information policy."
+      "x": "Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please email us at adityatripathi9890@gmail.com. You can find our other contact details at the end of our [Terms of Service](#terms)."
     }
   ]
 };
@@ -285,7 +285,7 @@ export const TERMS = {
     },
     {
       "t": "p",
-      "x": "By visiting, interacting with or using our Services, you agree to be bound by these Terms of Service and our Privacy Policy [LINK]. If you do not agree to these Terms of Service or Privacy Policy, you should not use or access our Services."
+      "x": "By visiting, interacting with or using our Services, you agree to be bound by these Terms of Service and our [Privacy Policy](#privacy). If you do not agree to these Terms of Service or Privacy Policy, you should not use or access our Services."
     },
     {
       "t": "h",
@@ -329,7 +329,7 @@ export const TERMS = {
     },
     {
       "t": "p",
-      "x": "Your purchases are subject to return or exchange solely in accordance with our Refund Policy [LINK]."
+      "x": "Your purchases are subject to return or exchange solely in accordance with our [Refund Policy](#refunds)."
     },
     {
       "t": "p",
@@ -417,10 +417,6 @@ export const TERMS = {
     },
     {
       "t": "p",
-      "x": "[NOTE TO MERCHANT: This section accurately characterizes Shopify’s relationship with your store and should not be removed or modified.]"
-    },
-    {
-      "t": "p",
       "x": "Apex Consulting is powered by Shopify, which enables us to provide the Services to you. However, any sales and purchases you make in our Store are made directly with Apex Consulting. By using the Services, you acknowledge and agree that Shopify is not responsible for any aspect of any sales between you and Apex Consulting, including any injury, damage, or loss resulting from purchased products and services. You hereby expressly release Shopify and its affiliates from all claims, damages, and liabilities arising from or related to your purchases and transactions with Apex Consulting."
     },
     {
@@ -429,11 +425,11 @@ export const TERMS = {
     },
     {
       "t": "p",
-      "x": "All personal information we collect through the Services is subject to our Privacy Policy, which can be viewed here [LINK], and certain personal information may be subject to Shopify’s Privacy Policy, which can be viewed here. By using the Services, you acknowledge that you have read these privacy policies."
+      "x": "All personal information we collect through the Services is subject to our Privacy Policy, which can be viewed [here](#privacy), and certain personal information may be subject to Shopify’s Privacy Policy, which can be viewed [here](https://www.shopify.com/legal/privacy). By using the Services, you acknowledge that you have read these privacy policies."
     },
     {
       "t": "p",
-      "x": "Because the Services are hosted by Shopify, Shopify collects and processes personal information about your access to and use of the Services in order to provide and improve the Services for you. Information you submit to the Services will be transmitted to and shared with Shopify as well as third parties that may be located in other countries than where you reside, in order to provide services to you. Review our privacy policy [LINK] for more details on how we, Shopify, and our partners use your personal information."
+      "x": "Because the Services are hosted by Shopify, Shopify collects and processes personal information about your access to and use of the Services in order to provide and improve the Services for you. Information you submit to the Services will be transmitted to and shared with Shopify as well as third parties that may be located in other countries than where you reside, in order to provide services to you. Review our [privacy policy](#privacy) for more details on how we, Shopify, and our partners use your personal information."
     },
     {
       "t": "h",
@@ -593,7 +589,7 @@ export const TERMS = {
     },
     {
       "t": "p",
-      "x": "[INSERT TRADING NAME] adityatripathi9890@gmail.com [INSERT BUSINESS ADDRESS] [INSERT BUSINESS PHONE NUMBER] [INSERT BUSINESS REGISTRATION NUMBER] [INSERT VAT NUMBER]"
+      "x": "Apex Consulting (Hook House) · adityatripathi9890@gmail.com"
     }
   ]
 };
@@ -611,7 +607,7 @@ export const REFUNDS = {
     },
     {
       "t": "p",
-      "x": "To start a return, you can contact us at adityatripathi9890@gmail.com. Please note that returns will need to be sent to the following address: [INSERT RETURN ADDRESS]"
+      "x": "To start a return, you can contact us at adityatripathi9890@gmail.com. We’ll reply with the address to send your return to and full return instructions."
     },
     {
       "t": "p",
